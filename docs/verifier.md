@@ -97,7 +97,7 @@ report so only *new* findings count:
 | | |
 |---|---|
 | **False positives on correct ground truth** | **1.3%** (4 of 303) |
-| `perturb_nominal` — a misread digit | 82% |
+| `perturb_nominal` — a misread digit | 85% |
 | `underconstrain_drf` — frame stripped to one datum | 100% |
 | `undeclared_datum` — reference to a letter never established | 100% |
 | `unit_confusion` — whole sheet in the wrong units | 100% |
