@@ -39,7 +39,11 @@ jobs:
               model=Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf mmproj=mmproj-F16.gguf ;;
             gemma-4-12b)
               repo=google/gemma-4-12B-it-qat-q4_0-gguf
-              model=gemma-4-12b-it-qat-q4_0.gguf mmproj=mmproj-gemma-4-12b-it-qat-q4_0.gguf ;;
+              model=gemma-4-12b-it-qat-q4_0.gguf mmproj=mmproj-gemma-4-12b-it-qat-q4_0.gguf
+              # llama.cpp shrinks a page to 280 tokens for this model unless told otherwise,
+              # which leaves the callouts too small to read. 1120 is the most it supports,
+              # and the whole image has to fit in one batch.
+              echo "IMAGE_ARGS=--image-max-tokens 1120 -b 2048 -ub 2048" >> "$GITHUB_ENV" ;;
           esac
           mkdir llama models
           curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA/llama-$LLAMA-bin-ubuntu-x64.tar.gz" | tar xz -C llama
@@ -51,7 +55,7 @@ jobs:
         run: |
           server=$(find llama -name llama-server -type f)
           LD_LIBRARY_PATH=$(dirname "$server") "$server" -m models/model.gguf --mmproj models/mmproj.gguf \
-            -c 12288 -np 1 -t "$(nproc)" --cache-ram 0 --jinja --port 8080 > server.log 2>&1 &
+            -c 12288 -np 1 -t "$(nproc)" --cache-ram 0 $IMAGE_ARGS --jinja --port 8080 > server.log 2>&1 &
           for i in $(seq 120); do curl -fs http://127.0.0.1:8080/health && break; sleep 5; done
           python scripts/nist_model.py --out answers.json || { tail -50 server.log; exit 1; }
       - uses: actions/upload-artifact@v4
