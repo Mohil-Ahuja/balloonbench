@@ -13,6 +13,7 @@ This sheet and its 3D part were made by the code in this repository. So was the 
 ## What's in it
 
 - **Drawings:** five kinds of part (flanges, housings, plates and brackets, shafts, valve bodies) in five drawing styles. Each comes as PDF, PNG and DXF, with the 3D part as STEP and the answers as JSON.
+- **Drawings by other people:** 22 pages from NIST, with NIST's answers.
 - **Bad scans:** the same drawing as an office scan, a third-generation photocopy, a phone photo or an old blueprint. The answer boxes move with the image.
 - **Scoring:** did the model find each callout, read it correctly, and connect it to the right datum? Mistakes are also weighted by how much they would cost in a shop.
 - **A checker:** compares a drawing with its 3D part and says which numbers agree, which contradict it, and which it can't tell.
@@ -33,6 +34,8 @@ This sheet and its 3D part were made by the code in this repository. So was the 
 | **All** | **1.00** | **0.96** | **0.98** |
 
 Every callout it found, it also read correctly. That is the easy case: the PDFs are clean and it was written with these drawings in mind. On a scan it finds nothing, because a scan has no text to take out.
+
+**Reading drawings this project did not make.** [Six test parts from NIST](real_drawings/nist), the US standards institute, come with NIST's own list of 108 dimensions and 161 geometric tolerances. The same baseline reads **none of the 269**: the callouts are drawn at an angle, and most are lines rather than text. It needs a reader that looks at the page.
 
 **Checking a drawing against the 3D part:**
 
@@ -60,11 +63,11 @@ balloonbench verify data/drawings/**/*.json          # check them against the 3D
 pytest
 ```
 
-To score a model, save its answers as JSON and run `balloonbench evaluate preds/*.json --gt data/drawings`. Adapters for AI models are included, but no model results are published yet.
+To score a model, save its answers as JSON and run `balloonbench evaluate preds/*.json --gt data/drawings`. For the NIST drawings, run `python scripts/nist_real.py --predictions answers.json`. Adapters for AI models are included, but no model results are published yet.
 
 ## Limits
 
-- Every drawing is generated. There are no real shop drawings in it yet, so a good score here does not prove a model works on real ones.
+- There are no real shop drawings in it yet. The NIST ones were drawn by specialists as test cases, and the rest are generated, so a good score here does not prove a model works in a shop.
 - It does not cover welds, assemblies, sheet metal, hand sketches or drawings in other languages.
 
 More detail: [full write-up](docs/details.md), [metrics](docs/metrics.md), [checker](docs/verifier.md).

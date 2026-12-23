@@ -187,6 +187,22 @@ that sit too close to a neighbour to separate, and keyway notes, which the gramm
 On a scan it returns nothing, and says so. That zero is the finding: routing on input type
 matters more than model choice.
 
+### NIST drawings
+
+[`real_drawings/nist`](../real_drawings/nist) holds six fully toleranced test cases drawn for NIST,
+22 pages, with NIST's own index of what each one specifies. The index has no positions, so
+answers are scored as a list of strings per test case. A callout counts only if all of it is
+right: count, symbols, value, tolerance, modifiers and datum references. Spelling differences
+such as `Ø0.25` and `⌀ .25` are ignored.
+
+```bash
+python scripts/nist_real.py                            # the text baseline: 0 of 269
+python scripts/nist_real.py --predictions answers.json # your own
+```
+
+They include things the generator does not draw, such as composite tolerances, free state and
+statistical tolerance.
+
 ### Verifier: checking the drawing against the part
 
 Given a STEP file and a list of characteristics, decide for each whether the geometry agrees
@@ -233,7 +249,7 @@ a person, which is what makes the output usable somewhere a bare confidence scor
 
 Comments in the code cite `SPEC.md`, my original requirements for the project, which is not in this repository.
 
-The generator, degradation, metrics, verifier, callout grammar and the text baseline are finished and tested. Not done yet: hand-labelled real drawings, published results from AI models, and a trained detector.
+The generator, degradation, metrics, verifier, callout grammar and the text baseline are finished and tested. Not done yet: drawings from a working shop, published results from AI models, and a trained detector.
 
 ---
 
@@ -330,5 +346,5 @@ ASME Y14.5 and ISO 1101 are copyrighted standards. BalloonBench implements the *
 they describe — conventions are not copyrightable — but reproduces no text, table or figure
 from either. Every rule is described in our own words.
 
-The real-drawing split will carry a `manifest.yaml` recording source URL, licence, retrieval
-date and any redaction for every sheet, so anyone can verify the right to distribute it.
+The NIST drawings are in the public domain. Their source and the one corrected answer are recorded
+in [`real_drawings/nist`](../real_drawings/nist).
