@@ -28,6 +28,9 @@ def test_every_answer_was_read_cleanly():
         ("4X ⌀.281 ±.008", "4x Ø 0.281 +/- 0.008"),
         ("Profile Surface .05|A|B|C", "⌓|.05|A|B|C"),
         ("Position ⌀.02Ⓜ|F", "⌖|⌀.02(M)|F"),
+        ("Position ⌀.025Ⓜ|A|B|C", "⌖|⌀.025ⓂA|B|C"),
+        ("Position ⌀.023Ⓟ.425|A|B|C", "⌖ ⌀.023 Ⓟ .425 ABC"),
+        ("3X ⌀.875 ±.020 ST", "3X ⌀.875 ±.020 ⟨ST⟩"),
     ],
 )
 def test_the_same_callout_in_two_spellings(a, b):
@@ -36,6 +39,7 @@ def test_the_same_callout_in_two_spellings(a, b):
 
 def test_different_callouts_stay_different():
     seen = [".25", ".025", "2.5", "10.5", "⌀.25", "⌖|⌀.02|A|B", "⌖|⌀.02|B|A", "⌖|⌀.02Ⓜ|A|B"]
+    seen += ["⏤|.2|15", "⏤|.215", "⌖|⌀.02|A-B", "⌖|⌀.02|D|E|F", "⌓|⌀.02|A|B", ".02|A|B"]
     assert len({nist.normalise(t) for t in seen}) == len(seen)
 
 
@@ -47,6 +51,19 @@ def test_the_right_answers_score_full_marks_and_nothing_scores_nothing():
     assert row["extra"] == 0
     row = nist.score({"06": ["99.9"]})["all"]
     assert (row["dimensions_found"], row["tolerances_found"], row["extra"]) == (0, 0, 1)
+
+
+def test_the_published_model_scores_match_their_answers():
+    import json
+
+    readme = (nist.FOLDER.parents[1] / "README.md").read_text(encoding="utf-8")
+    files = sorted((nist.FOLDER / "model_answers").glob("*.json"))
+    assert files
+    for path in files:
+        row = nist.score(json.loads(path.read_text(encoding="utf-8")))["all"]
+        found = f"{row['dimensions_found']} of 108 | {row['tolerances_found']} of 161"
+        assert f"| {found} |" in readme, path.name
+        assert f"| {row['extra']} |" in readme, path.name
 
 
 def test_the_model_instructions_give_no_answer_away():

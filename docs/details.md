@@ -193,7 +193,7 @@ matters more than model choice.
 22 pages, with NIST's own index of what each one specifies. The index has no positions, so
 answers are scored as a list of strings per test case. A callout counts only if all of it is
 right: count, symbols, value, tolerance, modifiers and datum references. Spelling differences
-such as `Ø0.25` and `⌀ .25` are ignored.
+such as `Ø0.25` and `⌀ .25`, or leaving out the bars between the boxes of a frame, are ignored.
 
 ```bash
 python scripts/nist_real.py                            # the text baseline: 0 of 269
@@ -202,6 +202,40 @@ python scripts/nist_real.py --predictions answers.json # your own
 
 They include things the generator does not draw, such as composite tolerances, free state and
 statistical tolerance.
+
+Two open vision models have read them:
+
+| Test case | Callouts | Qwen3.5 9B | Qwen3.6 35B-A3B |
+|---|---:|---:|---:|
+| 06 | 53 | 32 | 30 |
+| 07 | 42 | 27 | 33 |
+| 08 | 44 | 21 | 18 |
+| 09 | 52 | 30 | 23 |
+| 10 | 68 | 26 | 41 |
+| 11 | 10 | 6 | 5 |
+| **all** | **269** | **142** | **150** |
+
+- **How they were run:** [`scripts/nist_model.py`](../scripts/nist_model.py) sent each page once,
+  at 200 dpi, with the same instructions, temperature 0, thinking off and at most 1,500 tokens of
+  reply. llama.cpp ran on GitHub's free machines, which have no graphics card, through the
+  [models job](../.github/workflows/models.yml).
+- **Which versions:** `Qwen3.5-9B-Q4_K_M` and `Qwen3.6-35B-A3B-UD-Q2_K_XL`, both from `unsloth` on
+  Hugging Face. Compression this strong costs accuracy, most of all at 2 bits.
+- **Symbols:** many missed tolerances have the right numbers and datums, and only the symbol is wrong
+  or missing: 34 of the 87 the 9B model missed, and 46 of the 93 the 35B model missed. The 9B model
+  mostly picks another symbol, such as flatness for profile. The 35B model mostly leaves it out.
+- **Repeating:** the 9B model got stuck on one line on three pages, until its reply was cut off. That is
+  most of its 477 wrong or extra lines, and anything further down those pages was lost. On one
+  page the 35B model invented a frame for every letter of the alphabet.
+- **Two callouts on one line:** the instructions ask for one per line. The 35B model sometimes joined
+  two, such as a counterbore and its depth, which cost it 10 callouts it had read correctly.
+- **Read the gap with care:** the two totals, 142 and 150, are too close to call one model better.
+  The drawings have also been public for years, so a model may have seen them in training.
+- **Not finished:** a third model, Gemma 4 12B, was tried, but the machine stopped responding
+  before it was done, so it has no score.
+
+Their answers are in [`model_answers`](../real_drawings/nist/model_answers), and can be scored again
+with `nist_real.py --predictions`.
 
 ### Verifier: checking the drawing against the part
 
@@ -249,7 +283,7 @@ a person, which is what makes the output usable somewhere a bare confidence scor
 
 Comments in the code cite `SPEC.md`, my original requirements for the project, which is not in this repository.
 
-The generator, degradation, metrics, verifier, callout grammar and the text baseline are finished and tested. Not done yet: drawings from a working shop, published results from AI models, and a trained detector.
+The generator, degradation, metrics, verifier, callout grammar and the text baseline are finished and tested. Not done yet: drawings from a working shop, results from larger AI models, and a trained detector.
 
 ---
 

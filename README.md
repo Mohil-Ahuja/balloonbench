@@ -35,7 +35,15 @@ This sheet and its 3D part were made by the code in this repository. So was the 
 
 Every callout it found, it also read correctly. That is the easy case: the PDFs are clean and it was written with these drawings in mind. On a scan it finds nothing, because a scan has no text to take out.
 
-**Reading drawings this project did not make.** [Six test parts from NIST](real_drawings/nist), the US standards institute, come with NIST's own list of 108 dimensions and 161 geometric tolerances. The same baseline reads **none of the 269**: the callouts are drawn at an angle, and most are lines rather than text. It needs a reader that looks at the page.
+**Reading drawings this project did not make.** [Six test parts from NIST](real_drawings/nist), the US standards institute, come with NIST's own list of 108 dimensions and 161 geometric tolerances. A callout counts only if every part of it is right.
+
+| Reader | Dimensions | Tolerances | Total | Wrong or extra lines |
+|:--|--:|--:|--:|--:|
+| Text baseline | 0 of 108 | 0 of 161 | 0% | 17 |
+| Qwen3.5 9B (4-bit) | 68 of 108 | 74 of 161 | 53% | 477 |
+| Qwen3.6 35B-A3B (2-bit) | 82 of 108 | 68 of 161 | 56% | 150 |
+
+The baseline fails because the callouts are drawn at an angle, and most are lines rather than text. The two open models look at the page, and read about half. A common mistake is a tolerance with the right numbers and datums but the wrong symbol, such as flatness for profile, or no symbol at all. These are small, compressed versions that run without a graphics card, so this says nothing about how well larger models do. [How they were run](docs/details.md#nist-drawings).
 
 **Checking a drawing against the 3D part:**
 
@@ -63,7 +71,7 @@ balloonbench verify data/drawings/**/*.json          # check them against the 3D
 pytest
 ```
 
-To score a model, save its answers as JSON and run `balloonbench evaluate preds/*.json --gt data/drawings`. For the NIST drawings, run `python scripts/nist_real.py --predictions answers.json`. Adapters for AI models are included, but no model results are published yet.
+To score a model, save its answers as JSON and run `balloonbench evaluate preds/*.json --gt data/drawings`. For the NIST drawings, run `python scripts/nist_real.py --predictions answers.json`. To run an open model on them yourself, see `scripts/nist_model.py`.
 
 ## Limits
 
