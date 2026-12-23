@@ -21,29 +21,31 @@ This sheet and its 3D part were made by the code in this repository. So was the 
 
 ## Results
 
-**Reading a PDF without any AI model.** This baseline takes the text out of the PDF and parses it with a grammar:
+**Reading a PDF without any AI model.** This baseline takes the text out of the PDF and parses it with a grammar. On 200 generated drawings:
 
 | Part | Precision | Recall | F1 |
 |:--|--:|--:|--:|
-| Flange | 0.97 | 0.78 | 0.87 |
-| Housing | 1.00 | 0.69 | 0.82 |
-| Plate or bracket | 0.98 | 0.90 | 0.94 |
-| Shaft | 1.00 | 0.88 | 0.94 |
-| Valve body | 1.00 | 0.77 | 0.87 |
-| **All** | **0.99** | **0.82** | **0.90** |
+| Flange | 1.00 | 0.96 | 0.98 |
+| Housing | 1.00 | 0.94 | 0.97 |
+| Plate or bracket | 1.00 | 1.00 | 1.00 |
+| Shaft | 1.00 | 0.92 | 0.96 |
+| Valve body | 1.00 | 1.00 | 1.00 |
+| **All** | **1.00** | **0.96** | **0.98** |
 
-It finds nothing on a scan, because a scan has no text to take out.
+Every callout it found, it also read correctly. That is the easy case: the PDFs are clean and it was written with these drawings in mind. On a scan it finds nothing, because a scan has no text to take out.
 
 **Checking a drawing against the 3D part:**
 
 | | |
 |:--|--:|
 | Correct callouts wrongly flagged | 1.3% |
-| Misread sizes caught | 82% |
+| Misread sizes caught | 85% |
 | Tolerances missing a datum caught | 100% |
 | Drawings in the wrong unit caught | 100% |
 
 Some mistakes can't be caught this way, such as two swapped datums or a missing callout, because the part still fits the drawing.
+
+The [scores job](https://github.com/Mohil-Ahuja/balloonbench/actions/workflows/scores.yml) measures both tables on GitHub.
 
 ## Run it
 

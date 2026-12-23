@@ -173,12 +173,16 @@ grammar gated on a **327-string corpus**. Only what will not parse is sent to a 
 
 | Family | Precision | Recall | F1 |
 |---|---:|---:|---:|
-| flange | 0.97 | 0.78 | 0.87 |
-| housing | 1.00 | 0.69 | 0.82 |
-| plate_bracket | 0.98 | 0.90 | 0.94 |
-| shaft | 1.00 | 0.88 | 0.94 |
-| valve_body | 1.00 | 0.77 | 0.87 |
-| **overall** | **0.99** | **0.82** | **0.90** |
+| flange | 1.00 | 0.96 | 0.98 |
+| housing | 1.00 | 0.94 | 0.97 |
+| plate_bracket | 1.00 | 1.00 | 1.00 |
+| shaft | 1.00 | 0.92 | 0.96 |
+| valve_body | 1.00 | 1.00 | 1.00 |
+| **overall** | **1.00** | **0.96** | **0.98** |
+
+Measured on 200 drawings with `python scripts/vector_baseline.py --count 40`. Every callout it
+found was also read exactly: value, tolerance and datum references. Most misses are callouts
+that sit too close to a neighbour to separate, and keyway notes, which the grammar does not cover.
 
 On a scan it returns nothing, and says so. That zero is the finding: routing on input type
 matters more than model choice.
@@ -202,7 +206,7 @@ drawings.
 **1.3 %** <sub>(gate: 5 %)</sub>
 
 </td></tr>
-<tr><td>Misread nominal caught</td><td align="right">82 %</td></tr>
+<tr><td>Misread nominal caught</td><td align="right">85 %</td></tr>
 <tr><td>Frame stripped to one datum</td><td align="right">100 %</td></tr>
 <tr><td>Reference to an undeclared datum</td><td align="right">100 %</td></tr>
 <tr><td>Whole sheet in the wrong unit</td><td align="right">100 %</td></tr>
