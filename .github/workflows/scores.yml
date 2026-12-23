@@ -1,0 +1,36 @@
+name: scores
+
+# Measures the numbers in the README: the text baseline on 200 drawings, and the slow gates.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "balloonbench/**"
+      - "scripts/vector_baseline.py"
+      - ".github/workflows/scores.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,vision]"
+      - run: python scripts/vector_baseline.py --count 40
+
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,vision]"
+      - run: pytest -m slow -s

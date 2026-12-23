@@ -322,3 +322,7 @@
 {"text": "A", "error": true}
 {"text": "TYP", "error": true}
 {"text": "THRU", "error": true}
+{"text": "⟂ 0.05 A", "kind": "geometric_tolerance", "gtol_symbol": "perpendicularity", "gtol_value": 0.05, "n_refs": 1}
+{"text": "⟂|⌀0.02Ⓜ|A", "kind": "geometric_tolerance", "gtol_symbol": "perpendicularity", "gtol_zone": "diametral", "n_refs": 1}
+{"text": "⌀50/49.98", "kind": "dimension", "dim_type": "diameter", "nominal": 49.99, "tol_style": "limit"}
+{"text": "100.019/100", "kind": "dimension", "nominal": 100.0095, "tol_style": "limit"}

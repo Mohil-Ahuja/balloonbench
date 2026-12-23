@@ -178,7 +178,8 @@ def _size_text_and_payload(
     lower = feature.nominal.get("lower_tol")
 
     # From here on the numbers are in the sheet's units, not the model's millimetres.
-    nominal = style.length(nominal)
+    exact = style.length(nominal)
+    nominal = style.shown(nominal)
     upper = None if upper is None else style.length(upper)
     lower = None if lower is None else style.length(lower)
 
@@ -210,9 +211,17 @@ def _size_text_and_payload(
         )
 
     text = tolerance_text(
-        nominal, upper, lower, chosen, decimals=style.decimals,
+        exact, upper, lower, chosen, decimals=style.decimals,
         tol_decimals=style.tol_decimals, trailing_zeros=style.trailing_zeros, prefix=glyph,
     )
+    # Record what the sheet says, to the digits it says it in. The limit form prints the two
+    # limits, so its deviations are the ones that lead back to those numbers.
+    if chosen == "limit":
+        places = max(style.decimals, style.tol_decimals)
+        upper = round(round(exact + upper, places) - nominal, places)
+        lower = round(round(exact + lower, places) - nominal, places)
+    else:
+        upper, lower = round(upper, style.tol_decimals), round(lower, style.tol_decimals)
     return text, _dim_payload(
         dim_type, nominal, upper=upper, lower=lower, tol_style=chosen, raw_text=text
     )
@@ -229,7 +238,7 @@ def _gtol(
 ) -> tuple[tuple[str, ...], str, dict[str, Any]]:
     """Compartments, transcribed text, and payload for one feature control frame."""
     zone_prefix = DIM_GLYPH["diameter"] if (diametral and style.zone_prefix) else ""
-    value = style.length(value)
+    value = round(style.length(value), style.gtol_decimals)
     kwargs = {
         "zone_prefix": zone_prefix,
         "material_modifier": modifier,
@@ -446,7 +455,7 @@ def _pattern_annotations(
 
     depth_note = " THRU" if feature.kind == "through_hole" else ""
     size = format_value(
-        style.length(diameter), style.decimals, trailing_zeros=style.trailing_zeros
+        style.shown(diameter), style.decimals, trailing_zeros=style.trailing_zeros
     )
     note = f"{count}× {DIM_GLYPH['diameter']}{size}{depth_note}"
     tip = circular.point3d(feature.anchor)
@@ -454,7 +463,7 @@ def _pattern_annotations(
         note_leader(
             tip, note, style, view=circular.name, kind="dimension",
             payload=_dim_payload(
-                "diameter", style.length(diameter), tol_style="general", raw_text=note,
+                "diameter", style.shown(diameter), tol_style="general", raw_text=note,
             ) | {"notes": f"pattern of {count}"},
             importance=2.5,
         )
@@ -469,7 +478,7 @@ def _pattern_annotations(
         # on a large flange, to hang past the edge of the sheet.
         centre = circular.point3d((0.0, 0.0, feature.anchor[2]))
         bc_text = DIM_GLYPH["diameter"] + format_value(
-            style.length(bolt_circle), style.decimals,
+            style.shown(bolt_circle), style.decimals,
             trailing_zeros=style.trailing_zeros,
         )
         out.append(
@@ -477,7 +486,7 @@ def _pattern_annotations(
                 centre, bolt_circle / 2 * circular.scale, bc_text, style,
                 view=circular.name,
                 payload=_dim_payload(
-                    "diameter", style.length(bolt_circle), upper=0.0, lower=0.0,
+                    "diameter", style.shown(bolt_circle), upper=0.0, lower=0.0,
                     tol_style="basic", is_basic=True, raw_text=bc_text,
                 ),
                 importance=2.0,
@@ -630,7 +639,7 @@ def _plan_shaft(part, layout, style, rng, datums) -> list[Annotation]:
         r = feature.nominal["diameter"] / 2
         a = elevation.point3d((r, 0.0, z))
         b = elevation.point3d((r, 0.0, z + length))
-        shown = style.length(length)
+        shown = style.shown(length)
         text = format_value(shown, style.decimals, trailing_zeros=style.trailing_zeros)
         out.append(
             linear_dimension(
@@ -668,12 +677,12 @@ def _plan_shaft(part, layout, style, rng, datums) -> list[Annotation]:
             target = end or elevation
             tip = target.point3d(keyway.anchor)
             text = format_value(
-                style.length(width), style.decimals, trailing_zeros=style.trailing_zeros
+                style.shown(width), style.decimals, trailing_zeros=style.trailing_zeros
             )
             note = f"KEYWAY {text} WIDE"
             if depth:
                 shown = format_value(
-                    style.length(depth), style.decimals, trailing_zeros=trail
+                    style.shown(depth), style.decimals, trailing_zeros=trail
                 )
                 note += f" × {shown} DEEP"
             out.append(
@@ -707,7 +716,7 @@ def _plan_plate(part, layout, style, rng, datums) -> list[Annotation]:
             else:
                 a = face_view.point3d((holes.anchor[0], -half, holes.anchor[2]))
                 b = face_view.point3d((holes.anchor[0], half, holes.anchor[2]))
-            shown = style.length(pitch)
+            shown = style.shown(pitch)
             text = format_value(shown, style.decimals, trailing_zeros=style.trailing_zeros)
             out.append(
                 linear_dimension(
@@ -741,7 +750,7 @@ def _plan_plate(part, layout, style, rng, datums) -> list[Annotation]:
             else:
                 a = face_view.point3d((-(width or 0) / 2, -half, 0.0))
                 b = face_view.point3d((-(width or 0) / 2, half, 0.0))
-            shown = style.length(value)
+            shown = style.shown(value)
             text = format_value(shown, style.decimals, trailing_zeros=style.trailing_zeros)
             out.append(
                 linear_dimension(
@@ -754,7 +763,7 @@ def _plan_plate(part, layout, style, rng, datums) -> list[Annotation]:
         if side is not None and thickness:
             a = side.point3d((0.0, (height or 0) / 2, 0.0))
             b = side.point3d((0.0, (height or 0) / 2, thickness))
-            shown = style.length(thickness)
+            shown = style.shown(thickness)
             text = format_value(shown, style.decimals, trailing_zeros=style.trailing_zeros)
             out.append(
                 linear_dimension(

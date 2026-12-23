@@ -449,3 +449,37 @@ def test_an_unrecognised_model_is_refused_rather_than_guessed():
     the cause is no longer obvious."""
     with pytest.raises(ProviderError, match="cannot tell which provider"):
         provider_for_model("llama-in-a-trenchcoat")
+
+
+def _word(text, x0, top, width=10.0, height=5.0, upright=True):
+    return {
+        "text": text, "x0": x0, "x1": x0 + width, "top": top, "bottom": top + height,
+        "upright": upright,
+    }  # fmt: skip
+
+
+def test_callouts_on_nearly_the_same_row_stay_apart():
+    """Rows a tenth of a point apart interleave when sorted by height. The far callout must
+    not be read as the next word of the near one."""
+    from balloonbench.baselines.vector_hybrid import cluster_words
+
+    words = [
+        _word("⌀31.50", 200, 50.0),
+        _word("↗", 20, 50.2),
+        _word("0.030", 32, 50.2),
+        _word("A", 44, 50.1),
+    ]
+    assert sorted(c.text for c in cluster_words(words)) == ["↗ 0.030 A", "⌀31.50"]
+
+
+def test_vertical_callouts_in_nearly_the_same_column_stay_apart():
+    from balloonbench.baselines.vector_hybrid import cluster_words
+
+    def column(text, x0, bottom):
+        return [
+            _word(c, x0, bottom - 4.0 * (i + 1), width=5.0, height=4.0, upright=False)
+            for i, c in enumerate(text)
+        ]
+
+    words = column("35", 50.0, 200.0) + column("80", 50.2, 60.0)
+    assert sorted(c.text for c in cluster_words(words)) == ["35", "80"]

@@ -280,9 +280,8 @@ def render_dxf(
                 rotation=prim.rotation,
                 dxfattribs={"layer": layer},
             )
-            align = {"middle": "MIDDLE_CENTER", "right": "BOTTOM_RIGHT"}.get(
-                prim.anchor, "BOTTOM_LEFT"
-            )
+            # Positions are baselines, as in the PDF.
+            align = {"middle": "CENTER", "right": "RIGHT"}.get(prim.anchor, "LEFT")
             entity.set_placement(prim.points[0], align=ezdxf.enums.TextEntityAlignment[align])
 
     path.parent.mkdir(parents=True, exist_ok=True)

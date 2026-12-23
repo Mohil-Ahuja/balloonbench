@@ -219,7 +219,7 @@ def test_clean_is_a_real_baseline(flange):
 
 @pytest.mark.parametrize("profile", PROFILE_NAMES)
 def test_a_seed_reproduces_a_degraded_sample(flange, profile):
-    """CLAUDE.md: all randomness flows from an explicit seed. That has to hold through the
+    """All randomness flows from an explicit seed. That has to hold through the
     degradation as well, or a benchmark condition cannot be rebuilt from its manifest."""
     a = degrade(flange.paths["png"], flange.drawing, profile, 99)
     b = degrade(flange.paths["png"], flange.drawing, profile, 99)

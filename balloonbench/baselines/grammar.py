@@ -94,7 +94,7 @@ _GTOL_NAMES: dict[str, str] = {
     "ROUND": "circularity", "ROUNDNESS": "circularity", "CIRCULARITY": "circularity",
     "⌭": "cylindricity", "CYL": "cylindricity", "CYLINDRICITY": "cylindricity",
     "⌓": "profile_surface", "PROF": "profile_surface", "PROFILE": "profile_surface",
-    "⊥": "perpendicularity", "PERP": "perpendicularity",
+    "⊥": "perpendicularity", "⟂": "perpendicularity", "PERP": "perpendicularity",
     "PERPENDICULARITY": "perpendicularity", "SQUARENESS": "perpendicularity",
     "∥": "parallelism", "//": "parallelism", "PARA": "parallelism",
     "PARALLELISM": "parallelism",
@@ -193,7 +193,8 @@ def _number(cursor: _Cursor, *, allow_fraction: bool = True) -> float | None:
     cursor.skip_space()
     if allow_fraction:
         match = _FRACTION.match(cursor.rest)
-        if match:
+        # ``50/49.98`` is a pair of limits, not fifty forty-ninths.
+        if match and not re.match(r"\.\d", cursor.rest[match.end() :]):
             cursor.pos += match.end()
             if match.group(1):
                 whole, num, den = int(match[1]), int(match[2]), int(match[3])
@@ -325,7 +326,7 @@ def _parse_tolerance(cursor: _Cursor, nominal: float, text: str) -> dict[str, An
         upper, lower = max(nominal, lower_limit), min(nominal, lower_limit)
         middle = (upper + lower) / 2
         return {
-            "nominal": round(middle, max(3, _decimals_of(text))),
+            "nominal": round(middle, 6),
             "upper_tol": round(upper - middle, 6),
             "lower_tol": round(lower - middle, 6),
             "tol_style": "limit",

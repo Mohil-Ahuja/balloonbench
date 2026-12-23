@@ -153,6 +153,14 @@ class HouseStyle:
         """
         return mm / 25.4 if self.units == "inch" else mm
 
+    def shown(self, mm: float) -> float:
+        """The number the sheet prints for a length, to the decimals it prints.
+
+        This is what ground truth records. A 125 mm bore on an inch sheet is written
+        ``4.921``, and an answer of 4.92125984 would mark a perfect reader wrong.
+        """
+        return round(self.length(mm), self.decimals)
+
     def pick_tolerance_style(
         self, rng: np.random.Generator, allowed: tuple[str, ...]
     ) -> str:
