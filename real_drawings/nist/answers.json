@@ -1,0 +1,1359 @@
+{
+ "06": [
+  {
+   "id": "T1",
+   "kind": "tolerance",
+   "text": "Flatness .01"
+  },
+  {
+   "id": "D1",
+   "kind": "dimension",
+   "text": "12.00 ±.01"
+  },
+  {
+   "id": "T2",
+   "kind": "tolerance",
+   "text": "Perpendicularity .012|A"
+  },
+  {
+   "id": "T3",
+   "kind": "tolerance",
+   "text": "Perpendicularity .012|A|B"
+  },
+  {
+   "id": "T4",
+   "kind": "tolerance",
+   "text": "Profile Surface .02|A|B|C"
+  },
+  {
+   "id": "T5",
+   "kind": "tolerance",
+   "text": "Flatness .01"
+  },
+  {
+   "id": "T6",
+   "kind": "tolerance",
+   "text": "Profile Surface .02|A|B|C"
+  },
+  {
+   "id": "T7",
+   "kind": "tolerance",
+   "text": "Flatness .01"
+  },
+  {
+   "id": "D2",
+   "kind": "dimension",
+   "text": "4X ⌀.281 ±.008"
+  },
+  {
+   "id": "T8",
+   "kind": "tolerance",
+   "text": "Position ⌀.015|E|A|B"
+  },
+  {
+   "id": "D3",
+   "kind": "dimension",
+   "text": "(⌀1.000)"
+  },
+  {
+   "id": "D4",
+   "kind": "dimension",
+   "text": "(⌀1.000)"
+  },
+  {
+   "id": "T9",
+   "kind": "tolerance",
+   "text": "Profile Surface .05|D|B|C"
+  },
+  {
+   "id": "T9.2",
+   "kind": "tolerance",
+   "text": "Profile Surface .01|D"
+  },
+  {
+   "id": "D5",
+   "kind": "dimension",
+   "text": "(1.106)"
+  },
+  {
+   "id": "T10",
+   "kind": "tolerance",
+   "text": "Profile Surface .05|D|B|C"
+  },
+  {
+   "id": "T10.2",
+   "kind": "tolerance",
+   "text": "Profile Surface .01|D"
+  },
+  {
+   "id": "D6",
+   "kind": "dimension",
+   "text": "(1.106)"
+  },
+  {
+   "id": "D7",
+   "kind": "dimension",
+   "text": "2X S⌀ 1.250 ±.008"
+  },
+  {
+   "id": "T11",
+   "kind": "tolerance",
+   "text": "Position S⌀.025|D|B|C"
+  },
+  {
+   "id": "D8",
+   "kind": "dimension",
+   "text": "4X ⌀.415 ±.008"
+  },
+  {
+   "id": "D9-1",
+   "kind": "dimension",
+   "text": "⌴⌀.625 ±.020"
+  },
+  {
+   "id": "T12",
+   "kind": "tolerance",
+   "text": "Position ⌀.025Ⓜ|A|B|C"
+  },
+  {
+   "id": "D9-2",
+   "kind": "dimension",
+   "text": "↧.50 ±.02"
+  },
+  {
+   "id": "D10",
+   "kind": "dimension",
+   "text": "2X ⌀.562 ±.008"
+  },
+  {
+   "id": "T13",
+   "kind": "tolerance",
+   "text": "Position ⌀.015|C|A|B"
+  },
+  {
+   "id": "D11-1",
+   "kind": "dimension",
+   "text": "2X ⌴⌀.812 ±.020"
+  },
+  {
+   "id": "T14",
+   "kind": "tolerance",
+   "text": "Position ⌀.025Ⓜ|C|A|B"
+  },
+  {
+   "id": "D11-2",
+   "kind": "dimension",
+   "text": "↧.56 ±.02"
+  },
+  {
+   "id": "D12-1",
+   "kind": "dimension",
+   "text": "⌴⌀.40 ±.01"
+  },
+  {
+   "id": "T15",
+   "kind": "tolerance",
+   "text": "Position ⌀.02Ⓜ|F"
+  },
+  {
+   "id": "D12-2",
+   "kind": "dimension",
+   "text": "↧.31 ±.02"
+  },
+  {
+   "id": "D13",
+   "kind": "dimension",
+   "text": "24X R.125 ±.020"
+  },
+  {
+   "id": "D14",
+   "kind": "dimension",
+   "text": "(SR.500)"
+  },
+  {
+   "id": "D15",
+   "kind": "dimension",
+   "text": "2X CR.50 ±.02"
+  },
+  {
+   "id": "D16",
+   "kind": "dimension",
+   "text": "⌳ 1.00 : 2.00"
+  },
+  {
+   "id": "T16",
+   "kind": "tolerance",
+   "text": "Profile Surface .04|A|B|C"
+  },
+  {
+   "id": "D17",
+   "kind": "dimension",
+   "text": "2X ⌲ 1.00 : 3.00"
+  },
+  {
+   "id": "T17",
+   "kind": "tolerance",
+   "text": "Profile Surface .05|D|B|C"
+  },
+  {
+   "id": "T17.2",
+   "kind": "tolerance",
+   "text": "Profile Surface .01|D"
+  },
+  {
+   "id": "T18",
+   "kind": "tolerance",
+   "text": "Profile Surface .05|D|B|C"
+  },
+  {
+   "id": "T18.2",
+   "kind": "tolerance",
+   "text": "Profile Surface .01|D"
+  },
+  {
+   "id": "D18",
+   "kind": "dimension",
+   "text": "⌀.250 ±.008"
+  },
+  {
+   "id": "T19",
+   "kind": "tolerance",
+   "text": "Position ⌀.015|D|G"
+  },
+  {
+   "id": "D19",
+   "kind": "dimension",
+   "text": "↧.50 ±.05"
+  },
+  {
+   "id": "D20",
+   "kind": "dimension",
+   "text": "⌀.250 ±.008"
+  },
+  {
+   "id": "T20",
+   "kind": "tolerance",
+   "text": "Position ⌀.015|D|H"
+  },
+  {
+   "id": "D21",
+   "kind": "dimension",
+   "text": "↧.50 ±.05"
+  },
+  {
+   "id": "D22",
+   "kind": "dimension",
+   "text": ".500 ±.008"
+  },
+  {
+   "id": "T21",
+   "kind": "tolerance",
+   "text": "Position .025|D|C|J"
+  },
+  {
+   "id": "D23",
+   "kind": "dimension",
+   "text": ".500 ±.008"
+  },
+  {
+   "id": "T22",
+   "kind": "tolerance",
+   "text": "Position .025|D|C|K"
+  },
+  {
+   "id": "T23",
+   "kind": "tolerance",
+   "text": "Profile Surface .05|A|B|C"
+  }
+ ],
+ "07": [
+  {
+   "id": "T1",
+   "kind": "tolerance",
+   "text": "Profile .015"
+  },
+  {
+   "id": "D1",
+   "kind": "dimension",
+   "text": "⌀.250 +.003/-.000"
+  },
+  {
+   "id": "D2",
+   "kind": "dimension",
+   "text": "↧.30 ±.02"
+  },
+  {
+   "id": "T2",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀.015Ⓟ.425|A"
+  },
+  {
+   "id": "D3",
+   "kind": "dimension",
+   "text": "⌀.250 +.003/-.000"
+  },
+  {
+   "id": "D4",
+   "kind": "dimension",
+   "text": "↧.30 ±.02"
+  },
+  {
+   "id": "T3",
+   "kind": "tolerance",
+   "text": "Position ⌀.020Ⓟ.425|A|B"
+  },
+  {
+   "id": "T4",
+   "kind": "tolerance",
+   "text": "Profile .04|A|B|C"
+  },
+  {
+   "id": "T4.2",
+   "kind": "tolerance",
+   "text": "Profile .01|A"
+  },
+  {
+   "id": "T5",
+   "kind": "tolerance",
+   "text": "Profile .070|A|B|C"
+  },
+  {
+   "id": "T5.2",
+   "kind": "tolerance",
+   "text": "Profile .015|A"
+  },
+  {
+   "id": "D5",
+   "kind": "dimension",
+   "text": "2X ⌀.250 +.003/-.000"
+  },
+  {
+   "id": "D6",
+   "kind": "dimension",
+   "text": "↧.30 ±.02"
+  },
+  {
+   "id": "T6",
+   "kind": "tolerance",
+   "text": "Position ⌀.023Ⓟ.425|A|B|C"
+  },
+  {
+   "id": "D7",
+   "kind": "dimension",
+   "text": "4X ⌀.250 +.003/-.001"
+  },
+  {
+   "id": "D8",
+   "kind": "dimension",
+   "text": "↧.30 ±.02"
+  },
+  {
+   "id": "T7",
+   "kind": "tolerance",
+   "text": "Position ⌀.023Ⓟ.150|D|B|C"
+  },
+  {
+   "id": "T8",
+   "kind": "tolerance",
+   "text": "Flatness .01/⌀1.00"
+  },
+  {
+   "id": "T9",
+   "kind": "tolerance",
+   "text": "Parallelism .03|A"
+  },
+  {
+   "id": "T10",
+   "kind": "tolerance",
+   "text": "Profile .06|A|B|C"
+  },
+  {
+   "id": "D9",
+   "kind": "dimension",
+   "text": "4X ⌀.281 +.006/-.001"
+  },
+  {
+   "id": "D10",
+   "kind": "dimension",
+   "text": "⌴⌀.438 ±.010"
+  },
+  {
+   "id": "D11",
+   "kind": "dimension",
+   "text": "↧.30 ±.02"
+  },
+  {
+   "id": "T11",
+   "kind": "tolerance",
+   "text": "Position ⌀.06Ⓜ|E|B|C"
+  },
+  {
+   "id": "T11.2",
+   "kind": "tolerance",
+   "text": "Position ⌀.02Ⓜ|E|B|C"
+  },
+  {
+   "id": "D12",
+   "kind": "dimension",
+   "text": "3X ⌀.875 ±.020 ST"
+  },
+  {
+   "id": "D13",
+   "kind": "dimension",
+   "text": "3X ⌀.875 ±.010"
+  },
+  {
+   "id": "T12",
+   "kind": "tolerance",
+   "text": "Position ⌀.050ST|A|B|C"
+  },
+  {
+   "id": "D14",
+   "kind": "dimension",
+   "text": "4X ⌀.173 +.005/-.001"
+  },
+  {
+   "id": "T13",
+   "kind": "tolerance",
+   "text": "Position ⌀.060|A|B|C"
+  },
+  {
+   "id": "T13.2",
+   "kind": "tolerance",
+   "text": "Position ⌀.015|A"
+  },
+  {
+   "id": "D15",
+   "kind": "dimension",
+   "text": "2X ⌀.594 +.012/-.002"
+  },
+  {
+   "id": "T14",
+   "kind": "tolerance",
+   "text": "Position ⌀.040Ⓜ|⌀.045MAX|A|B|C"
+  },
+  {
+   "id": "D16",
+   "kind": "dimension",
+   "text": "2X ⌀.594 +.012/-.002"
+  },
+  {
+   "id": "T15",
+   "kind": "tolerance",
+   "text": "Position ⌀.040Ⓜ|⌀.045MAX|A|B|C"
+  },
+  {
+   "id": "D17",
+   "kind": "dimension",
+   "text": "R.012 - .022"
+  },
+  {
+   "id": "T16",
+   "kind": "tolerance",
+   "text": "Profile .030|A|B|C"
+  },
+  {
+   "id": "T16.2",
+   "kind": "tolerance",
+   "text": "Profile .005|A|B|C"
+  },
+  {
+   "id": "T17",
+   "kind": "tolerance",
+   "text": "Profile .006|A|B|C"
+  },
+  {
+   "id": "T18",
+   "kind": "tolerance",
+   "text": "Profile .070|A|B|C"
+  },
+  {
+   "id": "T18.2",
+   "kind": "tolerance",
+   "text": "Profile .015|A"
+  },
+  {
+   "id": "T19",
+   "kind": "tolerance",
+   "text": "Profile .06|A|B|C"
+  }
+ ],
+ "08": [
+  {
+   "id": "T1",
+   "kind": "tolerance",
+   "text": "Flatness .03Ⓕ"
+  },
+  {
+   "id": "T2",
+   "kind": "tolerance",
+   "text": "Flatness .015"
+  },
+  {
+   "id": "D1",
+   "kind": "dimension",
+   "text": "⌀.238 +.005/-.001"
+  },
+  {
+   "id": "T3",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀.015ⓂⒻ|A"
+  },
+  {
+   "id": "D2",
+   "kind": "dimension",
+   "text": "⌀.238 +.005/-.001"
+  },
+  {
+   "id": "T4",
+   "kind": "tolerance",
+   "text": "Position ⌀.020ⓂⒻ|A|B"
+  },
+  {
+   "id": "T5",
+   "kind": "tolerance",
+   "text": "Parallelism .03|A"
+  },
+  {
+   "id": "T6",
+   "kind": "tolerance",
+   "text": "Profile .06|A|B|C"
+  },
+  {
+   "id": "D3",
+   "kind": "dimension",
+   "text": "10X ⌀.213 +.005/-.001"
+  },
+  {
+   "id": "T7",
+   "kind": "tolerance",
+   "text": "Position ⌀.04Ⓜ|D|B|C"
+  },
+  {
+   "id": "T7.2",
+   "kind": "tolerance",
+   "text": "Position ⌀.02Ⓜ|D|B|C"
+  },
+  {
+   "id": "D4",
+   "kind": "dimension",
+   "text": "2X ⌀.250 +.006/-.001"
+  },
+  {
+   "id": "T8",
+   "kind": "tolerance",
+   "text": "Position ⌀.03|D|B|C"
+  },
+  {
+   "id": "D5",
+   "kind": "dimension",
+   "text": "⌀.228 +.005/-.001"
+  },
+  {
+   "id": "T9",
+   "kind": "tolerance",
+   "text": "Position ⌀.050Ⓜ|D|B|C"
+  },
+  {
+   "id": "T9.2",
+   "kind": "tolerance",
+   "text": "Position ⌀.020Ⓜ|D|B|C"
+  },
+  {
+   "id": "D6",
+   "kind": "dimension",
+   "text": "⌀.242 +.005/-.001"
+  },
+  {
+   "id": "T10",
+   "kind": "tolerance",
+   "text": "Position ⌀.050Ⓜ|D|B|C"
+  },
+  {
+   "id": "T10.2",
+   "kind": "tolerance",
+   "text": "Position ⌀.020Ⓜ|D|B|C"
+  },
+  {
+   "id": "D7",
+   "kind": "dimension",
+   "text": "⌀.228 +.005/-.001"
+  },
+  {
+   "id": "T11",
+   "kind": "tolerance",
+   "text": "Position ⌀.050Ⓜ|D|B|C"
+  },
+  {
+   "id": "T11.2",
+   "kind": "tolerance",
+   "text": "Position ⌀.020Ⓜ|D|B|C"
+  },
+  {
+   "id": "D8",
+   "kind": "dimension",
+   "text": "⌀.242 +.005/-.001"
+  },
+  {
+   "id": "T12",
+   "kind": "tolerance",
+   "text": "Position ⌀.050Ⓜ|D|B|C"
+  },
+  {
+   "id": "T12.2",
+   "kind": "tolerance",
+   "text": "Position ⌀.020Ⓜ|D|B|C"
+  },
+  {
+   "id": "D9",
+   "kind": "dimension",
+   "text": "2X ⌀.238 +.005/-.001"
+  },
+  {
+   "id": "T13",
+   "kind": "tolerance",
+   "text": "Position ⌀.023ⓂⒻ|A|B|C"
+  },
+  {
+   "id": "T14",
+   "kind": "tolerance",
+   "text": "Parallelism .02|D"
+  },
+  {
+   "id": "T15",
+   "kind": "tolerance",
+   "text": "Profile .06|A|B|C"
+  },
+  {
+   "id": "T16",
+   "kind": "tolerance",
+   "text": "Parallelism .015Ⓣ|A"
+  },
+  {
+   "id": "T17",
+   "kind": "tolerance",
+   "text": "Parallelism .03ⒻⓉ|A"
+  },
+  {
+   "id": "T18",
+   "kind": "tolerance",
+   "text": "Profile .05|A|B|C"
+  },
+  {
+   "id": "T19",
+   "kind": "tolerance",
+   "text": "Profile .06|A|B|C"
+  },
+  {
+   "id": "T20",
+   "kind": "tolerance",
+   "text": "Flatness .015"
+  },
+  {
+   "id": "T21",
+   "kind": "tolerance",
+   "text": "Parallelism .015Ⓣ|D"
+  },
+  {
+   "id": "T22",
+   "kind": "tolerance",
+   "text": "Profile .035|D|B|C"
+  },
+  {
+   "id": "T23",
+   "kind": "tolerance",
+   "text": "Profile .04|D|E-F"
+  },
+  {
+   "id": "D10",
+   "kind": "dimension",
+   "text": "(□1.100)"
+  },
+  {
+   "id": "T24",
+   "kind": "tolerance",
+   "text": "Profile .015|D|GⓂ"
+  },
+  {
+   "id": "T25",
+   "kind": "tolerance",
+   "text": "Profile .040|D|B|C"
+  },
+  {
+   "id": "T25.2",
+   "kind": "tolerance",
+   "text": "Profile .005|D|B|C"
+  },
+  {
+   "id": "T26",
+   "kind": "tolerance",
+   "text": "Profile .015|D|HⓂ-JⓂ"
+  },
+  {
+   "id": "T27",
+   "kind": "tolerance",
+   "text": "Profile .015|D|KⓂ|LⓂ"
+  },
+  {
+   "id": "T28",
+   "kind": "tolerance",
+   "text": "Profile Surface .06|A|B|C"
+  }
+ ],
+ "09": [
+  {
+   "id": "T1",
+   "kind": "tolerance",
+   "text": "Flatness .01"
+  },
+  {
+   "id": "D1",
+   "kind": "dimension",
+   "text": "⌀.234 ±.008"
+  },
+  {
+   "id": "T2",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀.016|A"
+  },
+  {
+   "id": "D2",
+   "kind": "dimension",
+   "text": "⌀.234 ±.008"
+  },
+  {
+   "id": "T3",
+   "kind": "tolerance",
+   "text": "Position ⌀.016|A|B"
+  },
+  {
+   "id": "D3",
+   "kind": "dimension",
+   "text": "⌀.750 ±.008"
+  },
+  {
+   "id": "T4",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀.010|A"
+  },
+  {
+   "id": "T5",
+   "kind": "tolerance",
+   "text": "Position ⌀.050|A|B|C"
+  },
+  {
+   "id": "D4",
+   "kind": "dimension",
+   "text": "2X ⌀.221 ±.008"
+  },
+  {
+   "id": "T6",
+   "kind": "tolerance",
+   "text": "Position ⌀.020|A|D|B"
+  },
+  {
+   "id": "D5",
+   "kind": "dimension",
+   "text": "4X ⌀.250 ±.008"
+  },
+  {
+   "id": "T7",
+   "kind": "tolerance",
+   "text": "Position ⌀.030|A|B|C"
+  },
+  {
+   "id": "D6",
+   "kind": "dimension",
+   "text": "⌀.375 ±.008"
+  },
+  {
+   "id": "T8",
+   "kind": "tolerance",
+   "text": "Position ⌀.040|A|B|C"
+  },
+  {
+   "id": "T9",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀.010|A"
+  },
+  {
+   "id": "D7",
+   "kind": "dimension",
+   "text": ".140 ± .008"
+  },
+  {
+   "id": "T10",
+   "kind": "tolerance",
+   "text": "Position .010|A|G|B"
+  },
+  {
+   "id": "T11",
+   "kind": "tolerance",
+   "text": "Profile .008|A|G|H"
+  },
+  {
+   "id": "D8",
+   "kind": "dimension",
+   "text": "4X .03 ±.01 X .03 ±.01"
+  },
+  {
+   "id": "D9",
+   "kind": "dimension",
+   "text": "2X⌀.234 ±.008"
+  },
+  {
+   "id": "T12",
+   "kind": "tolerance",
+   "text": "Position ⌀.016Ⓜ|A|B|C"
+  },
+  {
+   "id": "D10",
+   "kind": "dimension",
+   "text": "3X ⌀.250 +.003/-.000"
+  },
+  {
+   "id": "T13",
+   "kind": "tolerance",
+   "text": "Position ⌀.050 Ⓟ.260|A|B|C"
+  },
+  {
+   "id": "T13.2",
+   "kind": "tolerance",
+   "text": "Position ⌀.010 Ⓟ.260|A"
+  },
+  {
+   "id": "D11",
+   "kind": "dimension",
+   "text": "3X ⌀.250 +.003/-.000"
+  },
+  {
+   "id": "T14",
+   "kind": "tolerance",
+   "text": "Position ⌀.050 Ⓟ.260|A|B|C"
+  },
+  {
+   "id": "T14.2",
+   "kind": "tolerance",
+   "text": "Position ⌀.010 Ⓟ.260|A"
+  },
+  {
+   "id": "T15",
+   "kind": "tolerance",
+   "text": "Profile .02|A|FⓂ"
+  },
+  {
+   "id": "D12",
+   "kind": "dimension",
+   "text": "2X .25 ±.01"
+  },
+  {
+   "id": "T16",
+   "kind": "tolerance",
+   "text": "Position .02Ⓜ|A|B|C"
+  },
+  {
+   "id": "D13",
+   "kind": "dimension",
+   "text": "2X 1.00 ±.02"
+  },
+  {
+   "id": "T17",
+   "kind": "tolerance",
+   "text": "Position .06Ⓜ|A|B|C"
+  },
+  {
+   "id": "D14",
+   "kind": "dimension",
+   "text": "4X R"
+  },
+  {
+   "id": "D15",
+   "kind": "dimension",
+   "text": ".375 ±.008 X 1.500 ±.012"
+  },
+  {
+   "id": "T18",
+   "kind": "tolerance",
+   "text": "Position .030Ⓜ|A|B|C"
+  },
+  {
+   "id": "D16",
+   "kind": "dimension",
+   "text": "2X R"
+  },
+  {
+   "id": "D17",
+   "kind": "dimension",
+   "text": "3X ⌀.156 ±.008"
+  },
+  {
+   "id": "T19",
+   "kind": "tolerance",
+   "text": "3X Position .03|A|G|H"
+  },
+  {
+   "id": "T20",
+   "kind": "tolerance",
+   "text": "Position .01|A|G|H"
+  },
+  {
+   "id": "T21",
+   "kind": "tolerance",
+   "text": "Position .01|A|G|H"
+  },
+  {
+   "id": "T22",
+   "kind": "tolerance",
+   "text": "Position .01|A|G|H"
+  },
+  {
+   "id": "D18",
+   "kind": "dimension",
+   "text": "2X ⌀.315 ±.008 [8 ±0.2]"
+  },
+  {
+   "id": "T23",
+   "kind": "tolerance",
+   "text": "Position ⌀.030 [0.76]|A|B|C"
+  },
+  {
+   "id": "D19",
+   "kind": "dimension",
+   "text": "3X ⌀.281 ±.008"
+  },
+  {
+   "id": "T24",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀.010|A"
+  },
+  {
+   "id": "T25",
+   "kind": "tolerance",
+   "text": "3X Position .020|A|B|C"
+  },
+  {
+   "id": "T26",
+   "kind": "tolerance",
+   "text": "3X Position .060|A|B|C"
+  },
+  {
+   "id": "D20",
+   "kind": "dimension",
+   "text": "2X ⌀.156 ±.008"
+  },
+  {
+   "id": "T27",
+   "kind": "tolerance",
+   "text": "Position ⌀.025Ⓜ|A|DⓂ|EⓂ"
+  },
+  {
+   "id": "D21",
+   "kind": "dimension",
+   "text": "2X ⌀.156 ±.008"
+  },
+  {
+   "id": "T28",
+   "kind": "tolerance",
+   "text": "Position ⌀.025Ⓜ|A|DⓂ|EⓂ"
+  },
+  {
+   "id": "T29",
+   "kind": "tolerance",
+   "text": "Profile .05|A|B|C"
+  }
+ ],
+ "10": [
+  {
+   "id": "T1",
+   "kind": "tolerance",
+   "text": "Flatness 0.2"
+  },
+  {
+   "id": "D1",
+   "kind": "dimension",
+   "text": "⌀6 ±0.15"
+  },
+  {
+   "id": "T2",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀0.25|A"
+  },
+  {
+   "id": "D2",
+   "kind": "dimension",
+   "text": "⌀6 ±0.15"
+  },
+  {
+   "id": "T3",
+   "kind": "tolerance",
+   "text": "Position ⌀0.5|A|B"
+  },
+  {
+   "id": "T4",
+   "kind": "tolerance",
+   "text": "Profile 1.2|A|B|C"
+  },
+  {
+   "id": "T4.2",
+   "kind": "tolerance",
+   "text": "Profile 0.2|A"
+  },
+  {
+   "id": "D3",
+   "kind": "dimension",
+   "text": "⌀3.5 G6"
+  },
+  {
+   "id": "T5",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8|D|B|C"
+  },
+  {
+   "id": "T6",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀0.12|D"
+  },
+  {
+   "id": "D4",
+   "kind": "dimension",
+   "text": "⌀3.5 G6"
+  },
+  {
+   "id": "T7",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8|D|B|C"
+  },
+  {
+   "id": "T8",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀0.12|D"
+  },
+  {
+   "id": "D5",
+   "kind": "dimension",
+   "text": "⌀3.5 G6"
+  },
+  {
+   "id": "T9",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8|D|B|C"
+  },
+  {
+   "id": "T10",
+   "kind": "tolerance",
+   "text": "Perpendicularity ⌀0.12|D"
+  },
+  {
+   "id": "T11",
+   "kind": "tolerance",
+   "text": "Profile 1.2|A|B|C"
+  },
+  {
+   "id": "T11.2",
+   "kind": "tolerance",
+   "text": "Profile 0.15|A"
+  },
+  {
+   "id": "D6",
+   "kind": "dimension",
+   "text": "15 ±0.2"
+  },
+  {
+   "id": "T12",
+   "kind": "tolerance",
+   "text": "Position 1|A|B|C"
+  },
+  {
+   "id": "T13",
+   "kind": "tolerance",
+   "text": "Perpendicularity 0.1|A"
+  },
+  {
+   "id": "D7",
+   "kind": "dimension",
+   "text": "2X ⌀6 ±0.15"
+  },
+  {
+   "id": "T14",
+   "kind": "tolerance",
+   "text": "Position ⌀0.65|A|B|C"
+  },
+  {
+   "id": "D8",
+   "kind": "dimension",
+   "text": "8X ⌀2.5 ±0.15"
+  },
+  {
+   "id": "T15",
+   "kind": "tolerance",
+   "text": "Position ⌀0.75|A|B|C"
+  },
+  {
+   "id": "T16",
+   "kind": "tolerance",
+   "text": "Profile 1.2|A|B|C"
+  },
+  {
+   "id": "D9",
+   "kind": "dimension",
+   "text": "4X ⌴⌀10 ±0.25"
+  },
+  {
+   "id": "T17",
+   "kind": "tolerance",
+   "text": "Position ⌀1Ⓜ|A|B|C"
+  },
+  {
+   "id": "D10",
+   "kind": "dimension",
+   "text": "↧2 ±0.15"
+  },
+  {
+   "id": "LDN1",
+   "kind": "dimension",
+   "text": "4X R0.2 MAX"
+  },
+  {
+   "id": "D11",
+   "kind": "dimension",
+   "text": "⌀5.5 ±0.2"
+  },
+  {
+   "id": "D13",
+   "kind": "dimension",
+   "text": "⌀5.5 ±0.08"
+  },
+  {
+   "id": "T18",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8|D|EⓂ-FⓂ-GⓂ"
+  },
+  {
+   "id": "D12",
+   "kind": "dimension",
+   "text": "↧35 ±1"
+  },
+  {
+   "id": "D14",
+   "kind": "dimension",
+   "text": "4X ⌴⌀10 ±0.25"
+  },
+  {
+   "id": "T19",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8|A|B|C"
+  },
+  {
+   "id": "T20",
+   "kind": "tolerance",
+   "text": "Position ⌀1.2|A|B|C"
+  },
+  {
+   "id": "D15",
+   "kind": "dimension",
+   "text": "↧10± 0.2"
+  },
+  {
+   "id": "T21",
+   "kind": "tolerance",
+   "text": "Profile 1.75|A|B|C"
+  },
+  {
+   "id": "T22",
+   "kind": "tolerance",
+   "text": "Straightness 0.2 / 15"
+  },
+  {
+   "id": "T23",
+   "kind": "tolerance",
+   "text": "Profile 1.5|A|B|C"
+  },
+  {
+   "id": "T24",
+   "kind": "tolerance",
+   "text": "Perpendicularity 0.25|H"
+  },
+  {
+   "id": "D16",
+   "kind": "dimension",
+   "text": "5 ±0.2"
+  },
+  {
+   "id": "T25",
+   "kind": "tolerance",
+   "text": "Symmetry 0.5|A|J"
+  },
+  {
+   "id": "LDN2",
+   "kind": "dimension",
+   "text": "4X R0.15 MAX"
+  },
+  {
+   "id": "D17",
+   "kind": "dimension",
+   "text": "4X ⌴⌀10 ±0.25"
+  },
+  {
+   "id": "T26",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8|A|B|C"
+  },
+  {
+   "id": "T27",
+   "kind": "tolerance",
+   "text": "Position ⌀1.2|A|B|C"
+  },
+  {
+   "id": "D18",
+   "kind": "dimension",
+   "text": "↧10± 0.2"
+  },
+  {
+   "id": "D19",
+   "kind": "dimension",
+   "text": "3X ⌀3.5 ±0.2"
+  },
+  {
+   "id": "T28",
+   "kind": "tolerance",
+   "text": "Position ⌀0Ⓛ|H|K|L"
+  },
+  {
+   "id": "T29",
+   "kind": "tolerance",
+   "text": "Cylindricity 0.1"
+  },
+  {
+   "id": "D20",
+   "kind": "dimension",
+   "text": "⌀5.5 ±0.2"
+  },
+  {
+   "id": "D22",
+   "kind": "dimension",
+   "text": "⌀5.5 ±0.08"
+  },
+  {
+   "id": "T30",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8|H|K|L"
+  },
+  {
+   "id": "D21",
+   "kind": "dimension",
+   "text": "↧27.5 ±1"
+  },
+  {
+   "id": "T31",
+   "kind": "tolerance",
+   "text": "Profile 1|A|B|C"
+  },
+  {
+   "id": "T31.2",
+   "kind": "tolerance",
+   "text": "Profile 0.12|A"
+  },
+  {
+   "id": "D23",
+   "kind": "dimension",
+   "text": "2X M3 x 0.5 - 6g"
+  },
+  {
+   "id": "T32",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8 Ⓟ3.2|D|E|B"
+  },
+  {
+   "id": "D24",
+   "kind": "dimension",
+   "text": "2X M3 x 0.5 - 6g"
+  },
+  {
+   "id": "T33",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8 Ⓟ3.2|D|F|B"
+  },
+  {
+   "id": "D25",
+   "kind": "dimension",
+   "text": "2X M3 x 0.5 - 6g"
+  },
+  {
+   "id": "T34",
+   "kind": "tolerance",
+   "text": "Position ⌀0.8 Ⓟ3.2|D|G|B"
+  },
+  {
+   "id": "D26",
+   "kind": "dimension",
+   "text": "4X ⌀7 ±0.25"
+  },
+  {
+   "id": "T35",
+   "kind": "tolerance",
+   "text": "Position ⌀0Ⓜ|A|B|C"
+  },
+  {
+   "id": "T36",
+   "kind": "tolerance",
+   "text": "Cylindricity 0.1"
+  },
+  {
+   "id": "T37",
+   "kind": "tolerance",
+   "text": "Profile Surface 1.5|A|B|C"
+  }
+ ],
+ "11": [
+  {
+   "id": "T1",
+   "kind": "tolerance",
+   "text": "Flatness 0.3Ⓕ"
+  },
+  {
+   "id": "D1",
+   "kind": "dimension",
+   "text": "⌀32 ±0.3 AVG (I.D.)"
+  },
+  {
+   "id": "T2",
+   "kind": "tolerance",
+   "text": "Circularity 1.2Ⓕ"
+  },
+  {
+   "id": "D2",
+   "kind": "dimension",
+   "text": "⌀63 ±0.5 AVG (O.D.)"
+  },
+  {
+   "id": "D3",
+   "kind": "dimension",
+   "text": "⌒(197.9)"
+  },
+  {
+   "id": "T3",
+   "kind": "tolerance",
+   "text": "Circular Runout 1.2Ⓕ|A|B"
+  },
+  {
+   "id": "D4",
+   "kind": "dimension",
+   "text": "2X R1.5 ±0.04"
+  },
+  {
+   "id": "T4",
+   "kind": "tolerance",
+   "text": "Profile 0.3Ⓕ|A|B"
+  },
+  {
+   "id": "D5",
+   "kind": "dimension",
+   "text": "1.93 ±0.08"
+  },
+  {
+   "id": "D6",
+   "kind": "dimension",
+   "text": "2X R0.1 MAX"
+  }
+ ]
+}
