@@ -44,13 +44,19 @@ _CORRECTIONS = {
 
 _ALIASES = {
     "Ø": "⌀", "∅": "⌀", "ø": "⌀", "DIA": "⌀", "×": "X", "(M)": "Ⓜ", "(L)": "Ⓛ",
-    "(P)": "Ⓟ", "(F)": "Ⓕ", "(T)": "Ⓣ", "<ST>": "ST", "+/-": "±", "−": "-", "–": "-",
+    "(P)": "Ⓟ", "(F)": "Ⓕ", "(T)": "Ⓣ", "<ST>": "ST", "⟨ST⟩": "ST",
+    "+/-": "±", "−": "-", "–": "-",
     "⊥": "⟂", "⫽": "∥", "//": "∥", "⏊": "⟂", "◯": "○", "▱": "⏥", "—": "-",
 }  # fmt: skip
 
 
 def normalise(text: str) -> str:
-    """One spelling per callout: ``Ø0.25`` and ``⌀ .25`` say the same thing."""
+    """One spelling per callout: ``Ø0.25`` and ``⌀ .25`` say the same thing.
+
+    The bars between the boxes of a frame carry no meaning, so ``⌖|⌀.02|A|B`` and
+    ``⌖ ⌀.02 A B`` are the same. A bar between two digits stays, because without it
+    they would read as one number.
+    """
     for name in sorted(SYMBOLS, key=len, reverse=True):
         text = re.sub(rf"\b{name}\b", SYMBOLS[name], text, flags=re.IGNORECASE)
     text = text.upper()
@@ -58,9 +64,7 @@ def normalise(text: str) -> str:
         text = text.replace(old.upper(), new)
     text = re.sub(r"\s+", "", text)
     text = re.sub(r"(?<![\d.])0+(?=\.\d)", "", text)
-    if text[:1] in set(SYMBOLS.values()) and text[1:2] != "|":
-        text = f"{text[0]}|{text[1:]}"
-    return text.strip("|")
+    return re.sub(r"(?<!\d)\||\|(?!\d)", "", text)
 
 
 def read_index(path: Path, case: str) -> list[dict[str, str]]:
