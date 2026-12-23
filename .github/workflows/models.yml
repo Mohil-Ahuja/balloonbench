@@ -1,0 +1,67 @@
+name: models
+
+# Reads the NIST drawings with open vision models on GitHub's own machines. Started by hand,
+# or by a change to the script or to this file.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/nist_model.py"
+      - ".github/workflows/models.yml"
+
+permissions:
+  contents: read
+
+env:
+  LLAMA: b13642
+
+jobs:
+  nist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: qwen3.5-9b
+            repo: unsloth/Qwen3.5-9B-GGUF
+            model: Qwen3.5-9B-Q4_K_M.gguf
+            mmproj: mmproj-F16.gguf
+          - name: gemma-4-12b
+            repo: google/gemma-4-12B-it-qat-q4_0-gguf
+            model: gemma-4-12b-it-qat-q4_0.gguf
+            mmproj: mmproj-gemma-4-12b-it-qat-q4_0.gguf
+          - name: qwen3.6-35b-a3b
+            repo: unsloth/Qwen3.6-35B-A3B-GGUF
+            model: Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf
+            mmproj: mmproj-F16.gguf
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev,vision]"
+      - name: Get llama.cpp and the model
+        run: |
+          mkdir llama models
+          curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA/llama-$LLAMA-bin-ubuntu-x64.tar.gz" | tar xz -C llama
+          for f in "${{ matrix.model }}" "${{ matrix.mmproj }}"; do
+            curl -fsSL --retry 3 -o "models/$f" "https://huggingface.co/${{ matrix.repo }}/resolve/main/$f"
+          done
+          free -m; df -h .; nproc
+      - name: Read the drawings
+        run: |
+          server=$(find llama -name llama-server -type f)
+          LD_LIBRARY_PATH=$(dirname "$server") "$server" -m "models/${{ matrix.model }}" --mmproj "models/${{ matrix.mmproj }}" \
+            -c 12288 -np 1 -t "$(nproc)" --jinja --port 8080 > server.log 2>&1 &
+          for i in $(seq 120); do curl -fs http://127.0.0.1:8080/health && break; sleep 5; done
+          python scripts/nist_model.py --out answers.json || { tail -50 server.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            answers.json
+            server.log

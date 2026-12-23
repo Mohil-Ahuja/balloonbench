@@ -47,3 +47,22 @@ def test_the_right_answers_score_full_marks_and_nothing_scores_nothing():
     assert row["extra"] == 0
     row = nist.score({"06": ["99.9"]})["all"]
     assert (row["dimensions_found"], row["tolerances_found"], row["extra"]) == (0, 0, 1)
+
+
+def test_the_model_instructions_give_no_answer_away():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).parents[1] / "scripts" / "nist_model.py"
+    spec = importlib.util.spec_from_file_location("nist_model", path)
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+
+    examples = "3X ⌀.710 ±.004;⌀.330 +.002/-.000;R.09 ±.01;(2.450);↧.85 ±.03;⌴⌀.920 ±.015;"
+    examples += "⌖|⌀.034Ⓜ|D|E|F;⏥|.007;⌓|.09|D|E"
+    wanted = {nist.normalise(i["text"]) for items in nist.answers().values() for i in items}
+    for example in examples.split(";"):
+        assert example in script.PROMPT
+        assert nist.normalise(example) not in wanted
+    reply = "```\n1. ⌀.710 ±.004\n- ⏥|.007\n* 4X R\nVIEW A\n.281 ±.008\n```"
+    assert script.callouts(reply) == ["⌀.710 ±.004", "⏥|.007", "4X R", ".281 ±.008"]
