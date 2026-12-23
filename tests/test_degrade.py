@@ -1,6 +1,6 @@
 """Milestone 3 acceptance tests for ``degrade``.
 
-PLAN.md states M3's gate in one line: *bounding boxes survive every geometric transform and
+The plan states this stage's gate in one line: *bounding boxes survive every geometric transform and
 still contain ink*. That is the only property of this module that cannot be checked by
 looking at an image. A profile that produces a beautifully convincing photocopy while
 leaving its ground truth behind is worse than one that does nothing, because it silently
@@ -279,7 +279,7 @@ def test_milestone_3_gate_on_one_family(flange, profile, tmp_path):
 @pytest.mark.slow
 @pytest.mark.parametrize("family", FAMILIES)
 def test_milestone_3_gate(family, tmp_path):
-    """PLAN.md's M3 gate: boxes survive every geometric transform and still contain ink.
+    """The gate: boxes survive every geometric transform and still contain ink.
 
     Run over every family and every profile, because the geometry that breaks a box is a
     property of where the callouts are -- a shaft's stacked leaders and a plate's edge

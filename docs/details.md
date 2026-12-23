@@ -227,22 +227,9 @@ a person, which is what makes the output usable somewhere a bare confidence scor
 
 ## Status
 
-| Milestone | State |
-|---|---|
-| **M0** environment, frozen schema, CI | ✅ done |
-| **M1** `partgen` — 5 part families | ✅ done |
-| **M2** `drawgen` — projection, layout, annotation, render | ✅ done |
-| **M3** `degrade` — 6 realism profiles | ✅ done |
-| **M4** `evalkit` — matching + 4 metric tiers | ✅ done |
-| **M5** VLM baselines — zero-shot + structured | ✅ harness done · paid run pending |
-| **M6** callout grammar + vector-hybrid baseline | ✅ done |
-| **M7** `verifier` — B-rep index + 5 checks | ✅ done |
-| **M8** 50 hand-labelled real drawings | ⬜ next |
-| **M9** DETR + OCR detector baseline | ⬜ not started |
-| **M10** demo · **M11** write-up | ⬜ not started |
+Comments in the code cite `SPEC.md`, my original requirements for the project, which is not in this repository.
 
-Each milestone ends at an acceptance gate and the next does not start until it is green.
-The gates are tests, not intentions: `pytest -m slow` runs all twelve.
+The generator, degradation, metrics, verifier, callout grammar and the text baseline are finished and tested. Not done yet: hand-labelled real drawings, published results from AI models, and a trained detector.
 
 ---
 

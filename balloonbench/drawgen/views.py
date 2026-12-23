@@ -102,7 +102,7 @@ class ViewSpec:
 #: that puts the axis horizontal on the sheet. Rotating the solid instead would have been
 #: the obvious alternative and is the wrong one: every semantic feature's anchor is in model
 #: coordinates, and rotating the model would leave anchors and linework in different frames,
-#: which is precisely the failure PLAN.md section 1.1 was written to avoid.
+#: which is precisely the failure projecting anchors directly is meant to avoid.
 _VIEW_PLANS: dict[str, tuple[ViewSpec, ...]] = {
     "shaft": (
         ViewSpec("elevation", (0.0, -1.0, 0.0), (-1.0, 0.0, 0.0), (0, 0)),

@@ -1,6 +1,6 @@
 """Milestone 6 acceptance tests: the callout grammar and the vector-hybrid baseline.
 
-PLAN.md's M6 gate is *grammar passes a 300-string corpus*, and the corpus lives beside this
+The gate is *grammar passes a 300-string corpus*, and the corpus lives beside this
 file at ``tests/data/callout_corpus.jsonl``. Every line is a string a drawing might carry
 and what it means; the gate is that all of them parse to what they say, and that the
 deliberate nonsense among them is refused rather than parsed into something plausible.

@@ -1,7 +1,7 @@
 """The flange family.
 
 A circular flange is the densest single test of the whole BalloonBench pipeline, which is
-why PLAN.md section 2.1 drives it end to end before the other families. One part
+why the plan drives it end to end before the other families. One part
 exercises: diameter dimensions, a fitted bore, a bolt pattern positioned to a
 three-datum-ish frame with a material condition modifier, flatness of a face,
 perpendicularity of a bore to that face, a raised face or hub step, and a section view

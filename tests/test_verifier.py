@@ -1,6 +1,6 @@
 """Milestone 7 acceptance tests for the geometry-grounded verifier.
 
-PLAN.md's M7 gate is a number: **false-positive rate below 5% on clean ground truth**, with
+The gate is a number: **false-positive rate below 5% on clean ground truth**, with
 injected-error recall reported alongside. SPEC.md section 12.4 explains why that is the
 headline and not recall -- *a verifier that flags correct extractions is worse than no
 verifier* -- so the gate is asymmetric on purpose, and so is the module it measures.
@@ -44,7 +44,7 @@ load_families()
 QUICK_SEEDS = 2
 GATE_SEEDS = 8
 
-#: PLAN.md's M7 gate.
+#: The gate.
 MAX_FALSE_POSITIVE_RATE = 0.05
 
 
@@ -386,7 +386,7 @@ def _false_positive_rate(cases) -> tuple[int, int]:
 
 
 def test_false_positive_rate_on_clean_ground_truth(tmp_path):
-    """PLAN.md's M7 gate, on a quick sweep. The full one is the slow test below."""
+    """The gate, on a quick sweep. The full one is the slow test below."""
     contradicted, total = _false_positive_rate(_sweep(range(QUICK_SEEDS), tmp_path))
     assert total > 0
     rate = contradicted / total

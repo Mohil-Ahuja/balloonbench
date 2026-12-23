@@ -1,6 +1,6 @@
 """Milestone 5 tests for the baseline harness.
 
-PLAN.md's M5 gate is a full run on 500 synthetic drawings with results committed and model
+The gate is a full run on 500 synthetic drawings with results committed and model
 versions pinned. That run costs money and needs API keys, so it is a thing the repository's
 owner does deliberately, not something a test suite does on every commit. What *can* be
 tested -- and what this file tests -- is everything the run depends on being correct before

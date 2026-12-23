@@ -1,7 +1,7 @@
 """Environment gate for Milestone 0. Nothing else gets built until this prints ok.
 
 SPEC.md section 3 writes this check against ``pythonocc-core`` (the ``OCC.Core.*``
-namespace). We use OCP instead -- see PLAN.md section 0.1 -- so the same OCCT entry
+namespace). We use OCP instead, so the same OCCT entry
 points are imported from ``OCP.*``. The set of capabilities checked is identical: HLR
 projection for drawgen, the surface adaptor for the verifier's B-rep index, STEP
 read/write for the part round-trip, and the 2D/raster toolchain.
@@ -270,7 +270,7 @@ def _handwriting_font() -> str:
 
 
 def _no_agpl_in_core() -> str:
-    """PLAN.md section 0.2: the core package stays Apache-2.0 clean, so nothing under
+    """The core package stays Apache-2.0 clean, so nothing under
     balloonbench/ may import the AGPL-licensed pymupdf."""
     import pathlib
     import re
