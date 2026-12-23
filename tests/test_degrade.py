@@ -1,6 +1,6 @@
 """Milestone 3 acceptance tests for ``degrade``.
 
-The plan states this stage's gate in one line: *bounding boxes survive every geometric transform and
+The gate in one line: *bounding boxes survive every geometric transform and
 still contain ink*. That is the only property of this module that cannot be checked by
 looking at an image. A profile that produces a beautifully convincing photocopy while
 leaving its ground truth behind is worse than one that does nothing, because it silently
