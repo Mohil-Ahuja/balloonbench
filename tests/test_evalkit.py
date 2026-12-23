@@ -1,6 +1,6 @@
 """Milestone 4 acceptance tests for ``evalkit``.
 
-PLAN.md's M4 gate: *metrics reproduce known values on synthetic perturbations*. That phrasing
+The gate: *metrics reproduce known values on synthetic perturbations*. That phrasing
 decides the shape of this file. A metric cannot be tested against a model's output, because
 nobody knows what the right answer is; it can be tested against a deliberately damaged copy
 of the ground truth, where the right answer is arithmetic. So every test here starts from a

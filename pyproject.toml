@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "BalloonBench contributors" }]
+authors = [{ name = "Mohil Ahuja" }]
 keywords = ["gd&t", "engineering-drawings", "benchmark", "cad", "opencascade"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -22,7 +22,7 @@ classifiers = [
 
 # The OCCT binding is OCP, pulled in by cadquery. pythonocc-core is deliberately NOT a
 # dependency: the two bindings ship separate copies of the OCCT shared libraries and must
-# not be loaded into the same interpreter. See PLAN.md section 0.1.
+# not be loaded into the same interpreter.
 dependencies = [
   "cadquery>=2.5",
   # nlopt and casadi are both cadquery dependencies (its constraint solver). Loading
@@ -60,7 +60,7 @@ baselines = ["anthropic>=0.34", "openai>=1.40", "google-genai>=0.3"]
 detr = ["torch>=2.2", "transformers>=4.44", "datasets>=2.20", "python-doctr>=0.9"]
 demo = ["fastapi>=0.111", "uvicorn>=0.30", "python-multipart>=0.0.9"]
 # AGPL-3.0. Isolated behind an extra so the core package stays Apache-2.0 clean.
-# Nothing under balloonbench/ may import pymupdf. See PLAN.md section 0.2.
+# Nothing under balloonbench/ may import pymupdf.
 agpl = ["pymupdf>=1.24"]
 
 [project.scripts]
@@ -82,7 +82,7 @@ addopts = "-q --doctest-modules -m 'not slow'"
 filterwarnings = ["error::DeprecationWarning:balloonbench.*"]
 # The full 200-sample-per-family gate is slow. Deselected by default, run with
 #   pytest -m slow
-markers = ["slow: the full Milestone 1 acceptance sweep"]
+markers = ["slow: the full acceptance sweep"]
 
 [tool.ruff]
 line-length = 96

@@ -2,7 +2,7 @@
 
 SPEC.md section 7.1 asks for hidden-line removal *and* for a map from each projected edge
 back to the B-rep face it came from, calling that map the highest-risk piece of the project.
-PLAN.md section 1.1 took the spec's own fallback instead, and took it from day one rather
+This module takes the spec's own fallback instead, and took it from day one rather
 than after a slip: HLR draws the linework, and annotation anchors are projected directly
 from :class:`~balloonbench.partgen.types.SemanticFeature` through the same transform.
 
