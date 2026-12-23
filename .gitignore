@@ -12,7 +12,4 @@ __pycache__/
 build/
 dist/
 .cache/
-CLAUDE.md
-PLAN.md
-SPEC.md 
 

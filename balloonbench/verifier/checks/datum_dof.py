@@ -12,7 +12,7 @@ cannot re-remove what the primary already did. The numbers below are the standar
 consequences of what each kind of feature *is* -- a plane can stop motion through itself and
 tipping about two axes in it; an axis can stop two translations and two tilts -- written
 here in our own words and derived from the geometry rather than quoted from a standard, per
-the licensing rules in CLAUDE.md.
+the project's licensing rules.
 
 **The deliberately lenient case.** A pattern of holes located by a plane and a coaxial bore
 constrains five of six: rotation about the bore's axis is left free. That is not a defect --

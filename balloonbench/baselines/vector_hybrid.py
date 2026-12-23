@@ -117,7 +117,7 @@ def extract_words(pdf_path: str | Path, page: int = 0) -> tuple[list[dict[str, A
 
     ``pdfplumber`` and ``pypdfium2`` are both used in this repository and neither is
     ``pymupdf``: the core package is Apache-2.0 and must stay importable without the AGPL
-    extra (see the licensing rules in CLAUDE.md).
+    extra.
     """
     import pdfplumber
 
@@ -159,22 +159,38 @@ def cluster_words(words: list[dict[str, Any]]) -> list[Cluster]:
 def _cluster_upright(words: list[dict[str, Any]]) -> list[Cluster]:
     if not words:
         return []
-    ordered = sorted(words, key=lambda w: (round(w["top"], 1), w["x0"]))
+    lines = _join(words, "x0", "x1", "top", "bottom")
+    return _merge_stacks([Cluster(words=line) for line in lines])
 
-    lines: list[Cluster] = []
-    current = Cluster(words=[ordered[0]])
-    for word in ordered[1:]:
-        previous = current.words[-1]
-        height = max(previous["bottom"] - previous["top"], 1e-6)
-        same_line = abs(word["top"] - previous["top"]) <= height * 0.6
-        close = (word["x0"] - previous["x1"]) <= height * GAP_RATIO
-        if same_line and close:
-            current.words.append(word)
+
+def _join(
+    words: list[dict[str, Any]], start: str, end: str, near: str, far: str
+) -> list[list[dict[str, Any]]]:
+    """Chain words that follow one another along a line, whatever else is on the sheet.
+
+    Each word joins the chain whose last word ends just before it starts. Comparing a word
+    only with the one before it in reading order is not enough: two callouts whose heights
+    differ by a tenth of a point interleave when sorted, and a callout on the far side of
+    the sheet then looks like a neighbour.
+    """
+    chains: list[list[dict[str, Any]]] = []
+    for word in sorted(words, key=lambda w: (w[start], w[near])):
+        best, best_gap = None, float("inf")
+        for chain in chains:
+            last = chain[-1]
+            size = max(last[far] - last[near], 1e-6)
+            gap = word[start] - last[end]
+            if (
+                abs(word[near] - last[near]) <= size * 0.6
+                and -0.5 * size <= gap <= size * GAP_RATIO
+                and abs(gap) < best_gap
+            ):
+                best, best_gap = chain, abs(gap)
+        if best is None:
+            chains.append([word])
         else:
-            lines.append(current)
-            current = Cluster(words=[word])
-    lines.append(current)
-    return _merge_stacks(lines)
+            best.append(word)
+    return chains
 
 
 def _cluster_rotated(words: list[dict[str, Any]]) -> list[Cluster]:
@@ -188,22 +204,7 @@ def _cluster_rotated(words: list[dict[str, Any]]) -> list[Cluster]:
     """
     if not words:
         return []
-    ordered = sorted(words, key=lambda w: (round(w["x0"], 1), w["top"]))
-
-    columns: list[list[dict[str, Any]]] = []
-    current = [ordered[0]]
-    for word in ordered[1:]:
-        previous = current[-1]
-        width = max(previous["x1"] - previous["x0"], 1e-6)
-        same_column = abs(word["x0"] - previous["x0"]) <= width * 0.6
-        close = (word["top"] - previous["bottom"]) <= width * GAP_RATIO
-        if same_column and close:
-            current.append(word)
-        else:
-            columns.append(current)
-            current = [word]
-    columns.append(current)
-
+    columns = _join(words, "top", "bottom", "x0", "x1")
     return _merge_stacks(
         [Cluster(words=list(reversed(column)), rotated=True) for column in columns]
     )

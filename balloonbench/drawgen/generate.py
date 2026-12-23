@@ -159,7 +159,7 @@ def generate_drawing(
     Every random choice -- house style, projection convention, sheet size, title-block
     fields, and each dimension's tolerance presentation -- is drawn from a generator seeded
     from ``seed`` alone, so ``(family, seed)`` reproduces the drawing exactly. That is the
-    reproducibility contract CLAUDE.md states, and it is why the style is sampled here
+    reproducibility contract the project states, and it is why the style is sampled here
     rather than passed in by a caller that might vary independently.
     """
     rng = np.random.default_rng(_drawing_seed(family, seed))

@@ -1,6 +1,6 @@
 """BalloonBench: a benchmark, harness and verifier for GD&T extraction from 2D drawings."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from balloonbench.schema import SCHEMA_VERSION, Characteristic, Drawing
 

@@ -51,15 +51,15 @@ drift from what is drawn.
   ],
 
   "characteristics": [
-    { "id": 1, "kind": "geometric_tolerance", "view": "front",
-      "bbox": [738.4, 346.0, 1041.9, 398.4],
+    { "id": 6, "kind": "geometric_tolerance", "view": "front",
+      "bbox": [1190.8, 798.4, 1494.4, 850.8],
       "gtol_symbol": "position",  "gtol_value": 0.53,
       "gtol_zone": "diametral",   "material_modifier": "MMC",
       "datum_refs": [{ "label": "A" }, { "label": "B" }],
       "raw_text": "⌖|⌀0.53Ⓜ|A|B" },
 
-    { "id": 6, "kind": "dimension", "view": "front",
-      "bbox": [499.1, 786.0, 628.7, 826.7],
+    { "id": 4, "kind": "dimension", "view": "front",
+      "bbox": [499.1, 480.0, 628.7, 520.6],
       "leader_target_bbox": [795.3, 570.9, 992.1, 767.7],
       "dim_type": "diameter", "nominal": 125.0,
       "upper_tol": 0.04, "lower_tol": 0.0,
@@ -82,7 +82,7 @@ conda activate balloonbench
 pip install -e ".[dev,vision]"
 
 python scripts/check_env.py     # must print "ok" before anything else
-pytest                          # 815 tests, ~4 minutes
+pytest                          # about 910 tests, 5-10 minutes
 ```
 
 ```bash
@@ -169,7 +169,7 @@ each. → [`metrics.md`](metrics.md)
 ### Baseline: reading a native PDF with no model at all
 
 `vector_hybrid` extracts the PDF's text, clusters it geometrically, and parses it with a
-grammar gated on a **323-string corpus**. Only what will not parse is sent to a model.
+grammar gated on a **327-string corpus**. Only what will not parse is sent to a model.
 
 | Family | Precision | Recall | F1 |
 |---|---:|---:|---:|
@@ -233,10 +233,25 @@ The generator, degradation, metrics, verifier, callout grammar and the text base
 
 ---
 
+## Changes in 0.2.0
+
+Drawings, answers and scores from 0.1.0 should be regenerated, because three things were wrong:
+
+- **Vertical dimensions:** the answer box was beside the text instead of around it, on every one
+  of the 250 vertical dimensions in a 200-drawing sample. 174 of them were also crossed out by their own dimension line.
+- **Extra digits:** some answers held digits the sheet does not show, such as 0.022 where it prints
+  `+0.02`. A perfect reading was marked wrong.
+- **The text baseline:** it joined callouts that happened to sit at almost the same height, and did
+  not know the `⟂` symbol. Its old scores were too low.
+
+---
+
 ## Principles the code actually follows
 
 - **Ground truth is computed, never recovered.** Bounding boxes come from the placement pass
   and are transformed by the same code the rasteriser uses.
+- **The answer is what the sheet says.** Numbers are recorded to the digits that are printed,
+  so someone who reads the drawing perfectly scores 100%.
 - **A seed reproduces a drawing exactly.** All randomness flows from one recorded seed.
 - **Refuse rather than guess.** The grammar raises on an ambiguous string; the verifier says
   *unverifiable*; the sampler rejects and resamples rather than clamping a parameter.
@@ -285,7 +300,7 @@ balloonbench/
 └── verifier/            # B-rep index + 5 geometric checks
 assets/fonts/            # vendored, with licences — never a system font
 docs/                    # metrics.md · verifier.md
-tests/                   # 815 tests, 12 acceptance gates
+tests/                   # about 910 tests, plus slow gates (pytest -m slow)
 ```
 
 ---

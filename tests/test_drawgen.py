@@ -8,7 +8,7 @@ leaving it to a person.
 
 The ink assertion is the load-bearing one. A bounding box that is inside the image and
 contains no ink means the sheet and the ground truth disagree about where a callout is --
-the exact failure mode CLAUDE.md's rule about computing boxes at placement time exists to
+the exact failure mode the rule about computing boxes at placement time exists to
 prevent -- and it is invisible to every other check, because the JSON validates, the image
 renders, and only overlaying the two reveals it.
 """
@@ -16,10 +16,12 @@ renders, and only overlaying the two reveals it.
 from __future__ import annotations
 
 import json
+import math
+from itertools import pairwise
 
 import pytest
 
-from balloonbench.drawgen.annotate import _exit_distance
+from balloonbench.drawgen.annotate import _exit_distance, linear_dimension
 from balloonbench.drawgen.generate import generate_drawing
 from balloonbench.drawgen.project import ViewTransform, project_standard
 from balloonbench.drawgen.render import ink_in_box
@@ -285,6 +287,71 @@ def test_drawing_generates_and_its_boxes_contain_ink(family, seed, tmp_path):
     _check_bundle(bundle, bundle.paths["png"])
 
 
+@pytest.mark.parametrize("horizontal", (True, False))
+@pytest.mark.parametrize("span", (2.0, 12.0, 80.0))
+@pytest.mark.parametrize("basic", (False, True))
+@pytest.mark.parametrize("name", style_names())
+def test_a_dimension_line_never_crosses_its_own_text(name, basic, span, horizontal):
+    """Every vertical dimension used to be struck through by its own line."""
+    style = get_style(name)
+    b = (50.0 + span, 50.0) if horizontal else (50.0, 50.0 + span)
+    for start, stop in (((50.0, 50.0), b), (b, (50.0, 50.0))):
+        ann = linear_dimension(
+            start, stop, "31.50", style, view="front",
+            payload={"is_basic": basic}, horizontal=horizontal,
+        )
+        for side in (20.0, -20.0):
+            for dx, dy in ann.shifts:
+                x, y = ann.anchor
+                origin = (x + dx, y + side) if horizontal else (x + side, y + dy)
+                prims, _box = ann.builder(origin)
+                (text,) = [p for p in prims if p.kind == "text"]
+                ink = _text_ink(text, style)
+                for prim in prims:
+                    if prim.kind == "line":
+                        for p, q in pairwise(prim.points):
+                            assert not _crosses(p, q, ink)
+
+
+def _text_ink(prim, style):
+    """Where a centred string's capitals are, from its baseline, as the renderer draws it."""
+    half = metrics_for(style.font).width(prim.text, prim.height) / 2
+    x, y = prim.points[0]
+    if prim.rotation:
+        return (x - prim.height, y - half, x, y + half)
+    return (x - half, y, x + half, y + prim.height)
+
+
+def _crosses(p, q, box):
+    steps = max(2, int(math.dist(p, q) / 0.05))
+    return any(
+        box[0] < p[0] + (q[0] - p[0]) * i / steps < box[2]
+        and box[1] < p[1] + (q[1] - p[1]) * i / steps < box[3]
+        for i in range(steps + 1)
+    )
+
+
+def test_vertical_text_is_inside_its_recorded_box(tmp_path):
+    """Checked against the finished PDF, not against the code that placed the text."""
+    import pdfplumber
+
+    checked = 0
+    for family, seed in (("flange", 0), ("plate_bracket", 3), ("valve_body", 4)):
+        bundle = generate_drawing(family, seed, tmp_path, dpi=72)
+        boxes = [c.bbox for c in bundle.drawing.characteristics]
+        with pdfplumber.open(str(bundle.paths["pdf"])) as document:
+            for char in document.pages[0].chars:
+                if char["upright"]:
+                    continue
+                x = (char["x0"] + char["x1"]) / 2
+                y = (char["top"] + char["bottom"]) / 2
+                assert any(
+                    b[0] - 1 <= x <= b[2] + 1 and b[1] - 1 <= y <= b[3] + 1 for b in boxes
+                ), f"{bundle.drawing_id}: {char['text']!r} at {x:.0f},{y:.0f} is in no box"
+                checked += 1
+    assert checked > 0
+
+
 @pytest.mark.parametrize("family", FAMILIES)
 def test_all_artifacts_are_written(family, tmp_path):
     bundle = generate_drawing(family, 11, tmp_path, dpi=TEST_DPI)
@@ -303,7 +370,7 @@ def test_the_written_json_revalidates(family, tmp_path):
 
 @pytest.mark.parametrize("family", FAMILIES)
 def test_a_seed_reproduces_the_drawing(family, tmp_path):
-    """CLAUDE.md: a seed must reproduce a drawing. Ground truth is the thing to compare.
+    """A seed must reproduce a drawing. Ground truth is the thing to compare.
 
     The JSON carries every decision the generator made -- style, projection, sheet, each
     tolerance presentation, every box -- so two runs agreeing on it means they agreed on

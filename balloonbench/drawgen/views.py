@@ -11,7 +11,7 @@ right: **a single chain of transforms from model space to pixels, used by everyt
       -> SheetLayout.to_pixel   flip Y, apply DPI
     pixels
 
-CLAUDE.md requires that bounding boxes are computed at annotation-placement time and
+The project requires that bounding boxes are computed at annotation-placement time and
 transformed by *the same* transform the rasteriser uses, never recovered from rendered
 pixels. :meth:`ViewPlacement.point3d` and :meth:`SheetLayout.to_pixel` are that transform.
 There is deliberately no second implementation of it anywhere in the package.

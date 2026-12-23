@@ -23,6 +23,7 @@ from dataclasses import replace
 
 import pytest
 
+from balloonbench.baselines.grammar import parse_callout
 from balloonbench.drawgen.generate import generate_drawing
 from balloonbench.evalkit.matching import (
     MatchConfig,
@@ -272,6 +273,49 @@ def test_a_unit_conversion_changes_nothing(gt, perfect):
     assert to_mm(1.0, "inch") == 25.4
 
 
+@pytest.mark.parametrize(
+    "family", ["flange", "housing", "plate_bracket", "shaft", "valve_body"]
+)
+@pytest.mark.parametrize("seed", range(4))
+def test_reading_exactly_what_is_printed_scores_full_marks(family, seed, tmp_path):
+    """The answers may not hold anything the sheet does not show. Four seeds cover inch
+    sheets, limits, fits and rounded deviations between them."""
+    bundle = generate_drawing(family, seed, tmp_path, dpi=TEST_DPI, write_artifacts=False)
+    drawing = bundle.drawing
+    reading = Prediction.from_ground_truth(drawing)
+    for item in reading.characteristics:
+        if item.kind != "dimension":
+            continue
+        read = parse_callout(item.raw_text).as_payload()
+        item.upper_tol = item.lower_tol = None
+        item.nominal = read["nominal"]
+        item.upper_tol, item.lower_tol = read.get("upper_tol"), read.get("lower_tol")
+    tier2 = evaluate_drawing(drawing, reading).tier2
+    assert tier2["nominal_exact"].value == 1.0
+    assert tier2["tolerance_exact"].value == 1.0
+
+
+def test_a_wrong_limit_is_still_wrong(gt):
+    item = {
+        "id": 1, "kind": "dimension", "view": "front", "bbox": [10, 10, 60, 30],
+        "dim_type": "diameter", "nominal": 50.0, "upper_tol": 0.03, "lower_tol": 0.0,
+        "tol_style": "limit", "raw_text": "⌀50.03/50.00",
+    }  # fmt: skip
+    drawing = gt.model_copy(update={"characteristics": [Characteristic(**item)], "datums": []})
+    for nominal, upper, lower, right in (
+        (50.015, 0.015, -0.015, True),
+        (50.0, 0.03, 0.0, True),
+        (50.0, 0.02, 0.0, False),
+        (50.03, None, None, False),
+    ):
+        reading = Prediction.from_ground_truth(drawing)
+        read = {**item, "nominal": nominal, "upper_tol": upper, "lower_tol": lower}
+        reading.characteristics = [Characteristic(**read)]
+        tier2 = evaluate_drawing(drawing, reading).tier2
+        assert (tier2["nominal_exact"].value == 1.0) is right
+        assert (tier2["tolerance_exact"].value == 1.0) is right
+
+
 def test_within_one_lsd_is_looser_than_exact_but_not_by_much(gt, perfect):
     """An error of one unit in the last place shown passes the tolerant metric and fails the
     exact one; ten units fails both. That gap is the whole point of having two."""
@@ -350,9 +394,8 @@ def test_a_renamed_datum_moves_the_graph_distance_and_nothing_in_tier_1(gt, perf
     targets = [c for c in _gtols(perfect) if c.datum_refs]
     if not targets:
         pytest.skip("this drawing has no datum reference")
-    targets[0].datum_refs = [
-        DatumRef(label="Z", modifier=r.modifier) for r in targets[0].datum_refs
-    ]
+    first, *rest = targets[0].datum_refs
+    targets[0].datum_refs = [DatumRef(label="Z", modifier=first.modifier), *rest]
     score = evaluate_drawing(gt, perfect)
     assert score.recall == 1.0 and score.precision == 1.0
     assert score.graph_distance > 0.0
@@ -421,7 +464,7 @@ def test_two_errors_on_one_callout_are_charged_twice(gt, perfect):
 
 
 def test_every_cost_weight_carries_a_written_justification():
-    """CLAUDE.md's standing rule about defending choices in the file that makes them, applied
+    """The standing rule about defending choices in the file that makes them, applied
     to the one config a reader is most likely to disagree with."""
     table = error_costs()
     assert table["critical_multiplier_rationale"]

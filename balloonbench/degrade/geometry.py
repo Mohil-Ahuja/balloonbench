@@ -1,6 +1,6 @@
 """Geometric degradation, with the ground truth carried through every warp.
 
-CLAUDE.md states the rule this module exists to honour: *every geometric transform in
+The rule this module exists to honour: *every geometric transform in
 `degrade/` must apply the same homography to the ground-truth boxes as to the image.* The
 design here makes that structural rather than a habit. A warp is an object that knows two
 maps -- :meth:`Warp.forward`, source pixel to destination pixel, and :meth:`Warp.inverse`,

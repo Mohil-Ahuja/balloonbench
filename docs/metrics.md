@@ -72,6 +72,15 @@ The last significant digit is a property of how the drawing is *written*, not of
 error is one unit in the last place on the first and ten on the second. The metric takes the
 digit count from the transcribed text for that reason.
 
+### Only what the sheet prints is asked for
+
+The answers hold each number to the digits the drawing shows. Three forms leave something
+out, and the scoring allows for it:
+
+- `50.03/50.00` prints two limits and no nominal, so the limits are compared.
+- `⌀125 H7` prints a fit class and no numbers, so the class is a complete answer.
+- A basic dimension has no tolerance, so "none" and "zero" are both right.
+
 ### The datum graph distance is a restricted edit distance
 
 General graph edit distance is NP-hard. The version here is not an approximation of it — it

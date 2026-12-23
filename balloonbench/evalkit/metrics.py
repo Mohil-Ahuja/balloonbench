@@ -108,18 +108,52 @@ def _close(a: float | None, b: float | None, tol: float = 1e-9) -> bool:
     return math.isclose(a, b, abs_tol=tol, rel_tol=0.0)
 
 
+def _limits(c: Characteristic, units: str) -> tuple[float, float] | None:
+    if c.nominal is None or c.upper_tol is None or c.lower_tol is None:
+        return None
+    return to_mm(c.nominal + c.upper_tol, units), to_mm(c.nominal + c.lower_tol, units)
+
+
+def _tolerance_pairs(
+    gt: Characteristic, pred: Characteristic, gu: str, pu: str
+) -> list[tuple[float | None, float | None]]:
+    """The numbers to compare, so that only what the sheet prints is asked for.
+
+    ``50.03/50.00`` prints two limits and no nominal, so the limits are compared and it does
+    not matter which nominal the reader measured them from. A fit prints ``H7`` and no
+    numbers, so the class is a complete answer. A basic dimension has no tolerance, and
+    "none" and "zero" both say so.
+    """
+    if gt.tol_style == "limit":
+        a, b = _limits(gt, gu), _limits(pred, pu)
+        if a is not None:
+            return list(zip(a, b or (None, None), strict=True))
+    upper, lower = pred.upper_tol, pred.lower_tol
+    if upper is None and lower is None:
+        if gt.fit_class and gt.fit_class == pred.fit_class:
+            return []
+        if gt.is_basic:
+            upper = lower = 0.0
+    return [
+        (to_mm(gt.upper_tol, gu), to_mm(upper, pu)),
+        (to_mm(gt.lower_tol, gu), to_mm(lower, pu)),
+    ]
+
+
 def _tolerances_equal(gt: Characteristic, pred: Characteristic, gu: str, pu: str) -> bool:
-    return _close(to_mm(gt.upper_tol, gu), to_mm(pred.upper_tol, pu)) and _close(
-        to_mm(gt.lower_tol, gu), to_mm(pred.lower_tol, pu)
-    )
+    return all(_close(a, b) for a, b in _tolerance_pairs(gt, pred, gu, pu))
+
+
+def _nominals_equal(gt: Characteristic, pred: Characteristic, gu: str, pu: str) -> bool:
+    if gt.tol_style == "limit" and _limits(gt, gu) is not None:
+        return _tolerances_equal(gt, pred, gu, pu)
+    return _close(to_mm(gt.nominal, gu), to_mm(pred.nominal, pu))
 
 
 def _within_one_lsd(gt: Characteristic, pred: Characteristic, gu: str, pu: str) -> bool:
     step = 10.0 ** -_decimals(gt.raw_text)
     limit = to_mm(step, gu) or step
-    for attribute in ("upper_tol", "lower_tol"):
-        a = to_mm(getattr(gt, attribute), gu)
-        b = to_mm(getattr(pred, attribute), pu)
+    for a, b in _tolerance_pairs(gt, pred, gu, pu):
         if a is None and b is None:
             continue
         if a is None or b is None:
@@ -142,7 +176,7 @@ def _is_perfect(gt: Characteristic, pred: Characteristic, gu: str, pu: str) -> b
     if gt.kind == "dimension":
         return (
             gt.dim_type == pred.dim_type
-            and _close(to_mm(gt.nominal, gu), to_mm(pred.nominal, pu))
+            and _nominals_equal(gt, pred, gu, pu)
             and _tolerances_equal(gt, pred, gu, pu)
             and gt.is_basic == pred.is_basic
             and gt.fit_class == pred.fit_class
@@ -255,7 +289,7 @@ def weighted_error_cost(
     for m in result.matched:
         g, p, flag = m.gt, m.pred, m.gt.is_critical
         if g.kind == "dimension":
-            if not _close(to_mm(g.nominal, gu), to_mm(p.nominal, pu)):
+            if not _nominals_equal(g, p, gu, pu):
                 charge("wrong_nominal", flag)
             if not _tolerances_equal(g, p, gu, pu):
                 charge("wrong_tolerance", flag)
@@ -418,9 +452,7 @@ def evaluate_drawing(
     for m in result.matched:
         g, p = m.gt, m.pred
         if _TIER2_APPLIES["nominal_exact"](g):
-            score.tier2["nominal_exact"].add(
-                _close(to_mm(g.nominal, gu), to_mm(p.nominal, pu))
-            )
+            score.tier2["nominal_exact"].add(_nominals_equal(g, p, gu, pu))
             score.tier2["tolerance_exact"].add(_tolerances_equal(g, p, gu, pu))
             score.tier2["tolerance_within_1lsd"].add(_within_one_lsd(g, p, gu, pu))
         if _TIER2_APPLIES["symbol_accuracy"](g):

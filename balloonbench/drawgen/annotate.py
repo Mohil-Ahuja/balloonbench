@@ -15,7 +15,7 @@ through the same transform the linework went through. Nothing is measured off a 
 
 **Boxes are computed, never recovered.** The box a labeller would draw around a callout is
 the box the text metrics say it occupies, in sheet millimetres, converted to pixels by
-:meth:`~balloonbench.drawgen.views.SheetLayout.bbox_to_pixel`. CLAUDE.md requires this;
+:meth:`~balloonbench.drawgen.views.SheetLayout.bbox_to_pixel`. The project requires this;
 :mod:`balloonbench.drawgen.text` makes it accurate rather than merely present.
 
 **Placement is scored, not solved.** SPEC.md section 7.3 asks for greedy placement by
@@ -26,6 +26,7 @@ annotations are packed perfectly is its own kind of tell.
 
 from __future__ import annotations
 
+import copy
 import math
 from dataclasses import dataclass
 from typing import Any
@@ -115,6 +116,8 @@ class Annotation:
     bbox: tuple[float, float, float, float] | None = None
     #: Directions, in radians, the callout may be placed along, in preference order.
     directions: tuple[float, ...] = ()
+    #: Small moves tried at each position, for a dimension whose text can sit past either end.
+    shifts: tuple[tuple[float, float], ...] = ((0.0, 0.0),)
     #: A builder called with a chosen text origin; returns (primitives, text bbox).
     builder: Any = None
     #: Sheet-mm outline of the view this callout belongs to. Placement measures its offset
@@ -263,6 +266,31 @@ class OccupancyGrid:
         rows, cols = self._cells(box)
         return float(self._grid[rows, cols].sum())
 
+    def path_cost(self, points: tuple[tuple[float, float], ...]) -> float:
+        """What a polyline crosses, counting each cell once."""
+        cells = set()
+        for a, b in zip(points, points[1:], strict=False):
+            steps = max(1, int(math.dist(a, b) / (self.CELL / 2)))
+            for i in range(steps + 1):
+                cx = int((a[0] + (b[0] - a[0]) * i / steps) / self.CELL)
+                cy = int((a[1] + (b[1] - a[1]) * i / steps) / self.CELL)
+                if 0 <= cx < self.nx and 0 <= cy < self.ny:
+                    cells.add((cy, cx))
+        return float(sum(self._grid[c] for c in cells))
+
+    def copy(self) -> OccupancyGrid:
+        other = copy.copy(self)
+        other._grid = self._grid.copy()
+        return other
+
+    def add_annotation(self, ann: Annotation) -> None:
+        """Mark a placed callout: its text, and the lines that belong to it."""
+        assert ann.bbox is not None
+        self.add_box(_pad(ann.bbox, 0.5), self.WEIGHT_ANNOTATION)
+        for prim in ann.primitives:
+            if prim.kind in ("line", "triangle") and len(prim.points) >= 2:
+                self.add_polyline(prim.points, self.WEIGHT_GEOMETRY)
+
     def occupied_fraction(self, box: tuple[float, float, float, float]) -> float:
         rows, cols = self._cells(box)
         region = self._grid[rows, cols]
@@ -312,11 +340,6 @@ def _arrow(tip: tuple[float, float], along: float, style: HouseStyle) -> tuple[P
             width=style.line_dimension,
         ),
     )
-
-
-def _union(boxes) -> tuple[float, float, float, float]:
-    xs0, ys0, xs1, ys1 = zip(*boxes, strict=True)
-    return (min(xs0), min(ys0), max(xs1), max(ys1))
 
 
 def _pad(box: tuple[float, float, float, float], m: float) -> tuple[float, float, float, float]:
@@ -385,97 +408,97 @@ def linear_dimension(
     metrics = metrics_for(style.font)
     payload = dict(payload or {})
 
+    # ``u`` runs along the dimension and ``v`` across it. A vertical dimension is the
+    # horizontal one turned a quarter turn anticlockwise, so it reads from the right, as
+    # ISO 129 asks, with its text to the left of the line.
+    def to_uv(p: tuple[float, float]) -> tuple[float, float]:
+        return p if horizontal else (p[1], -p[0])
+
+    def to_sheet(u: float, v: float) -> tuple[float, float]:
+        return (u, v) if horizontal else (-v, u)
+
+    (u0, v0), (u1, v1) = sorted((to_uv(a), to_uv(b)))
+    centre = (u0 + u1) / 2
+    height = style.text_height
+    basic = bool(payload.get("is_basic"))
+    margin = height * 0.3 if basic else 0.0
+    half = metrics.width(text, height) / 2 + margin
+    broken = style.text_position == "broken"
+    gap = height * 0.4
+
+    # What fits between the extension lines. A short dimension gets its arrows outside,
+    # pointing in, and text that does not fit goes past one end.
+    room = u1 - u0
+    text_inside = 2 * (half + gap) + (2 * style.arrow_length if broken else 0.0) <= room
+    arrows_inside = room >= 3 * style.arrow_length and (text_inside or not broken)
+    tail = 0.0 if arrows_inside else 2 * style.arrow_length
+
     def build(origin: tuple[float, float]):
-        # ``origin`` carries the offset: for a horizontal dimension only its y matters.
-        if horizontal:
-            level = origin[1]
-            p0, p1 = (a[0], level), (b[0], level)
-            ext_a = ((a[0], a[1] + math.copysign(style.extension_gap, level - a[1])),
-                     (a[0], level + math.copysign(style.extension_overshoot, level - a[1])))
-            ext_b = ((b[0], b[1] + math.copysign(style.extension_gap, level - b[1])),
-                     (b[0], level + math.copysign(style.extension_overshoot, level - b[1])))
-            along_a, along_b = math.pi, 0.0
-            text_origin = ((a[0] + b[0]) / 2, level + style.text_height * 0.4)
-            rotation = 0.0
-            text_anchor = "middle"
-        else:
-            level = origin[0]
-            p0, p1 = (level, a[1]), (level, b[1])
-            ext_a = ((a[0] + math.copysign(style.extension_gap, level - a[0]), a[1]),
-                     (level + math.copysign(style.extension_overshoot, level - a[0]), a[1]))
-            ext_b = ((b[0] + math.copysign(style.extension_gap, level - b[0]), b[1]),
-                     (level + math.copysign(style.extension_overshoot, level - b[0]), b[1]))
-            along_a, along_b = -math.pi / 2, math.pi / 2
-            text_origin = (level + style.text_height * 0.4, (a[1] + b[1]) / 2)
-            rotation = 90.0
-            text_anchor = "middle"
+        # ``origin`` carries the offset: only its distance across the dimension matters,
+        # and for text past the end, which end it is on.
+        o_u, level = to_uv(origin)
+        end = 1.0 if o_u >= centre else -1.0
+        edge = u1 if end > 0 else u0
+
+        def line(*points: tuple[float, float]) -> Primitive:
+            return Primitive(
+                "line", tuple(to_sheet(*p) for p in points), width=style.line_dimension
+            )
 
         prims: list[Primitive] = [
-            Primitive("line", ext_a, width=style.line_dimension),
-            Primitive("line", ext_b, width=style.line_dimension),
+            line(
+                (u, v + math.copysign(style.extension_gap, level - v)),
+                (u, level + math.copysign(style.extension_overshoot, level - v)),
+            )
+            for u, v in ((u0, v0), (u1, v1))
         ]
 
-        if style.text_position == "broken":
-            # The text sits *in* the dimension line, so the line is drawn as two stubs
-            # with a gap. The gap has to be measured from the same metrics the text is
-            # drawn with, or the line runs under the characters.
-            half = metrics.width(text, style.text_height) / 2 + style.text_height * 0.4
-            mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
-            if horizontal:
-                prims.append(Primitive("line", (p0, (mid[0] - half, mid[1])),
-                                       width=style.line_dimension))
-                prims.append(Primitive("line", ((mid[0] + half, mid[1]), p1),
-                                       width=style.line_dimension))
-                text_origin = (mid[0], mid[1] - style.text_height * 0.35)
-            else:
-                prims.append(Primitive("line", (p0, (mid[0], mid[1] - half)),
-                                       width=style.line_dimension))
-                prims.append(Primitive("line", ((mid[0], mid[1] + half), p1),
-                                       width=style.line_dimension))
-                text_origin = (mid[0] - style.text_height * 0.35, mid[1])
-        else:
-            prims.append(Primitive("line", (p0, p1), width=style.line_dimension))
+        text_u = centre if text_inside else edge + end * (tail + gap + half)
 
-        prims.extend(_arrow(p0, along_a, style))
-        prims.extend(_arrow(p1, along_b, style))
+        if broken:
+            # The text sits *in* the dimension line, or level with it past the end.
+            text_v = level - height * 0.5
+            if text_inside:
+                prims.append(line((u0, level), (centre - half - gap, level)))
+                prims.append(line((centre + half + gap, level), (u1, level)))
+            else:
+                prims.append(line((u0 - tail, level), (u1 + tail, level)))
+        else:
+            # Clear of the line by the text's own descent, and by the frame if it has one.
+            descent = metrics.descent * metrics.scale_for_height(height)
+            text_v = level + (descent + margin + height * 0.15 if basic else height * 0.4)
+            ends = [u0 - tail, u1 + tail]
+            if not text_inside:
+                far = text_u + end * half
+                ends = [min(ends[0], far), max(ends[1], far)]
+            prims.append(line((ends[0], level), (ends[1], level)))
+
+        quarter = 0.0 if horizontal else math.pi / 2
+        for u, outward in ((u0, math.pi), (u1, 0.0)):
+            along = outward if arrows_inside else outward + math.pi
+            prims.extend(_arrow(to_sheet(u, level), along + quarter, style))
+
         prims.append(
             Primitive(
                 "text",
-                (text_origin,),
+                (to_sheet(text_u, text_v),),
                 text=text,
-                height=style.text_height,
-                anchor=text_anchor,
-                rotation=rotation,
+                height=height,
+                anchor="middle",
+                rotation=0.0 if horizontal else 90.0,
             )
         )
 
-        box = metrics.text_box(text, style.text_height, text_origin, anchor=text_anchor)
-        if payload.get("is_basic"):
-            m = style.text_height * 0.3
-            frame = _pad(box, m)
+        # Measured unrotated, then turned with everything else, so the recorded box is the
+        # box of what is drawn whichever way the text runs.
+        flat = _pad(metrics.text_box(text, height, (text_u, text_v), anchor="middle"), margin)
+        c0, c1 = to_sheet(flat[0], flat[1]), to_sheet(flat[2], flat[3])
+        box = _seg_box((c0, c1))
+        if basic:
             prims.append(
-                Primitive("box", ((frame[0], frame[1]), (frame[2], frame[3])),
+                Primitive("box", ((box[0], box[1]), (box[2], box[3])),
                           width=style.line_dimension)
             )
-            box = frame
-        if rotation:
-            # A rotated string occupies the transpose of its box about its origin.
-            w = box[2] - box[0]
-            h = box[3] - box[1]
-            box = (
-                text_origin[0] - (text_origin[1] - box[1]),
-                text_origin[1] - w / 2,
-                text_origin[0] - (text_origin[1] - box[1]) + h,
-                text_origin[1] + w / 2,
-            )
-            if payload.get("is_basic"):
-                # The frame appended above was built in unrotated coordinates, so it boxes
-                # the wrong region once the text turns. Replace it with the transposed box.
-                prims = [q for q in prims if q.kind != "box"]
-                prims.append(
-                    Primitive("box", ((box[0], box[1]), (box[2], box[3])),
-                              width=style.line_dimension)
-                )
         return tuple(prims), box
 
     mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
@@ -491,6 +514,7 @@ def linear_dimension(
         ),
         importance=importance,
         directions=(math.pi / 2, -math.pi / 2) if horizontal else (0.0, math.pi),
+        shifts=((0.0, 0.0),) if text_inside else (to_sheet(1.0, 0.0), to_sheet(-1.0, 0.0)),
         builder=build,
     )
 
@@ -616,6 +640,23 @@ def note_leader(
     )
 
 
+def _left_edge(origin: tuple[float, float], tip: tuple[float, float], width: float) -> float:
+    """Where a frame starts, so that it runs away from the feature and not back over it."""
+    return origin[0] - width if origin[0] < tip[0] - 1e-6 else origin[0]
+
+
+def _attach(
+    tip: tuple[float, float], box: tuple[float, float, float, float]
+) -> tuple[float, float]:
+    """Where a leader from ``tip`` meets a frame: the side facing it, never across it."""
+    x0, y0, x1, y1 = box
+    if tip[0] < x0:
+        return (x0, (y0 + y1) / 2)
+    if tip[0] > x1:
+        return (x1, (y0 + y1) / 2)
+    return (tip[0], y0 if tip[1] < y0 else y1)
+
+
 def feature_frame(
     tip: tuple[float, float],
     compartments: tuple[str, ...],
@@ -640,8 +681,9 @@ def feature_frame(
     widths = [metrics.width(c, style.text_height) + 2 * pad for c in compartments]
 
     def build(origin: tuple[float, float]):
-        # ``origin`` is the frame's left edge at its vertical centre.
-        x = origin[0]
+        # ``origin`` is the end of the frame nearest the feature, at its vertical centre.
+        left = _left_edge(origin, tip, sum(widths))
+        x = left
         y0 = origin[1] - heights / 2
         y1 = origin[1] + heights / 2
         prims: list[Primitive] = []
@@ -663,11 +705,8 @@ def feature_frame(
                 )
             )
             x += w
-        box = (origin[0], y0, x, y1)
-
-        # The leader attaches to whichever end of the frame faces the feature, so it never
-        # crosses the frame it belongs to.
-        attach = (origin[0], origin[1]) if tip[0] < origin[0] else (x, origin[1])
+        box = (left, y0, x, y1)
+        attach = _attach(tip, box)
         prims.append(Primitive("line", (tip, attach), width=style.line_dimension))
         prims.extend(
             _arrow(tip, math.atan2(tip[1] - attach[1], tip[0] - attach[0]), style)
@@ -715,7 +754,7 @@ def datum_symbol(
         )
         w = metrics.width(shown, style.text_height) + 2 * pad
         h = style.text_height + 2 * pad
-        x0, y0 = origin[0], origin[1] - h / 2
+        x0, y0 = _left_edge(origin, tip, w), origin[1] - h / 2
         box = (x0, y0, x0 + w, y0 + h)
 
         prims: list[Primitive] = []
@@ -728,10 +767,10 @@ def datum_symbol(
             apex = (tip[0], tip[1] + math.copysign(side, origin[1] - tip[1]))
             prims.append(Primitive("triangle", (base[0], base[1], apex), filled=True,
                                    width=style.line_dimension))
-            attach = (x0 + w / 2, y0 if origin[1] > tip[1] else y0 + h)
+            attach = _attach(apex, box)
             prims.append(Primitive("line", (apex, attach), width=style.line_dimension))
         else:
-            attach = (x0 + w / 2, y0 if origin[1] > tip[1] else y0 + h)
+            attach = _attach(tip, box)
             prims.append(Primitive("line", (tip, attach), width=style.line_dimension))
             prims.extend(_arrow(tip, math.atan2(tip[1] - attach[1], tip[0] - attach[0]), style))
 
@@ -802,11 +841,7 @@ def place_all(
         if best is None:
             continue
         ann.realise(best)
-        assert ann.bbox is not None
-        grid.add_box(_pad(ann.bbox, 0.5), OccupancyGrid.WEIGHT_ANNOTATION)
-        for prim in ann.primitives:
-            if prim.kind in ("line", "triangle") and len(prim.points) >= 2:
-                grid.add_polyline(prim.points, OccupancyGrid.WEIGHT_GEOMETRY)
+        grid.add_annotation(ann)
         placed.append(ann)
 
     for _ in range(passes):
@@ -858,8 +893,9 @@ def _candidates(
         for angle in directions:
             clear = _exit_distance(ann.anchor, angle, ann.view_box) if ann.view_box else 0.0
             r = clear + style.first_offset + tier * style.tier_step
-            out.append((ann.anchor[0] + math.cos(angle) * r,
-                        ann.anchor[1] + math.sin(angle) * r))
+            for dx, dy in ann.shifts:
+                out.append((ann.anchor[0] + math.cos(angle) * r + dx,
+                            ann.anchor[1] + math.sin(angle) * r + dy))
     return out
 
 
@@ -882,7 +918,7 @@ def _best_position(
         # linework is exactly as unreadable as text over linework.
         for prim in prims:
             if prim.kind == "line" and len(prim.points) >= 2:
-                cost += grid.cost(_pad(_union([_seg_box(prim.points)]), 0.2)) * 0.15
+                cost += grid.path_cost(prim.points) * 0.5
         # Earlier candidates are the preferred directions and nearer tiers, so a small
         # tie-break by index keeps placement stable and predictable rather than letting
         # floating-point noise choose between two equal positions.
@@ -913,14 +949,14 @@ def _improve(
     only itself fixes most of that, and two passes is where the improvement stops being
     visible, which is the point SPEC.md section 7.3 makes about not needing an optimiser.
     """
+    sheet = OccupancyGrid(layout.width, layout.height)
+    sheet.add_layout(layout, style.text_height)
+    sheet.add_primitives(extra_ink, OccupancyGrid.WEIGHT_GEOMETRY)
     for i, ann in enumerate(placed):
-        grid = OccupancyGrid(layout.width, layout.height)
-        grid.add_layout(layout, style.text_height)
-        grid.add_primitives(extra_ink, OccupancyGrid.WEIGHT_GEOMETRY)
+        grid = sheet.copy()
         for j, other in enumerate(placed):
-            if i == j or other.bbox is None:
-                continue
-            grid.add_box(_pad(other.bbox, 0.5), OccupancyGrid.WEIGHT_ANNOTATION)
+            if i != j and other.bbox is not None:
+                grid.add_annotation(other)
         origin = _best_position(ann, grid, layout, style)
         if origin is not None:
             ann.realise(origin)

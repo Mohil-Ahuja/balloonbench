@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "balloonbench"
-version = "0.1.0"
+version = "0.2.0"
 description = "A synthetic-first benchmark, evaluation harness, and geometry-grounded verifier for GD&T extraction from 2D engineering drawings."
 readme = "README.md"
 requires-python = ">=3.11"
